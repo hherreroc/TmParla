@@ -1,0 +1,268 @@
+/* ==========================================================
+   TM PARLA · Interacciones
+   ========================================================== */
+(function () {
+    'use strict';
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Cabecera: fondo al hacer scroll ---------- */
+    var header = document.getElementById('header');
+
+    function onScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 10);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+
+    /* ---------- Menú móvil ---------- */
+    var nav = document.getElementById('nav');
+    var toggle = document.getElementById('menu-toggle');
+
+    function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+    }
+
+    toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Cerrar al pulsar un enlace del menú
+    nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+    });
+
+    // Cerrar con la tecla Escape
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            setMenu(false);
+            toggle.focus();
+        }
+    });
+
+    // Si se agranda la ventana a tamaño escritorio, cerrar el menú
+    var desktop = window.matchMedia('(min-width: 900px)');
+    function onDesktopChange(e) {
+        if (e.matches) setMenu(false);
+    }
+    if (desktop.addEventListener) desktop.addEventListener('change', onDesktopChange);
+    else if (desktop.addListener) desktop.addListener(onDesktopChange);
+
+
+    /* ---------- Resaltar la sección activa en el menú ---------- */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
+    var spySections = ['inicio'].concat(navLinks.map(function (l) {
+        return l.getAttribute('href').slice(1);
+    })).map(function (id) {
+        return document.getElementById(id);
+    }).filter(Boolean);
+
+    if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var id = '#' + entry.target.id;
+                navLinks.forEach(function (link) {
+                    link.classList.toggle('is-active', link.getAttribute('href') === id);
+                });
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        spySections.forEach(function (s) { spy.observe(s); });
+    }
+
+
+    /* ---------- Horarios: marcar el día de hoy ---------- */
+    var today = new Date().getDay(); // 0 = domingo, 1 = lunes...
+    var todayCard = document.querySelector('.day[data-day="' + today + '"]');
+    if (todayCard) todayCard.classList.add('is-today');
+
+
+    /* ---------- Horarios: filtros por grupo ---------- */
+    var chips = document.querySelectorAll('.chip[data-filter]');
+    var sessions = document.querySelectorAll('.session');
+
+    Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener('click', function () {
+            var filter = chip.getAttribute('data-filter');
+
+            Array.prototype.forEach.call(chips, function (c) {
+                var active = c === chip;
+                c.classList.toggle('is-active', active);
+                c.setAttribute('aria-pressed', String(active));
+            });
+
+            Array.prototype.forEach.call(sessions, function (s) {
+                var hide = filter !== 'all' && s.getAttribute('data-group') !== filter;
+                s.classList.toggle('is-dimmed', hide);
+            });
+        });
+    });
+
+
+    /* ---------- Aparición de elementos al hacer scroll ---------- */
+    var revealEls = document.querySelectorAll('.reveal');
+
+    // Pequeño retraso escalonado entre elementos hermanos (efecto cascada)
+    Array.prototype.forEach.call(revealEls, function (el) {
+        var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
+            return c.classList.contains('reveal');
+        });
+        var index = siblings.indexOf(el);
+        el.style.setProperty('--d', Math.min(index, 6) * 80 + 'ms');
+    });
+
+    function showAll() {
+        Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-visible'); });
+    }
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        showAll();
+    } else {
+        var revealer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        Array.prototype.forEach.call(revealEls, function (el) { revealer.observe(el); });
+    }
+
+
+    /* ---------- Contadores animados (cifras de la portada) ---------- */
+    var counters = document.querySelectorAll('[data-count]');
+
+    function animateCounter(el) {
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        var duration = 1400;
+        var start = null;
+
+        function tick(now) {
+            if (start === null) start = now;
+            var progress = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(target * eased);
+            if (progress < 1) requestAnimationFrame(tick);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+    }
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        var counterObs = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.6 });
+
+        Array.prototype.forEach.call(counters, function (c) { counterObs.observe(c); });
+    }
+
+
+    /* ---------- Equipos: racha, próximo partido y partido en casa ----------
+       Todo se calcula a partir del calendario de cada equipo (lista .fixture),
+       así que solo hay que mantener actualizado el calendario en el HTML. */
+    var MATCH_DURATION = 4 * 60 * 60 * 1000; // un partido cuenta como "próximo" hasta 4 h después de empezar
+    var now = Date.now();
+    var dateFmt = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    var timeFmt = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+    function matchDate(fixture) {
+        return new Date(fixture.getAttribute('data-date'));
+    }
+
+    function formatMatchDate(date) {
+        return dateFmt.format(date) + ' · ' + timeFmt.format(date);
+    }
+
+    function textOf(root, selector) {
+        var el = root.querySelector(selector);
+        return el ? el.textContent.trim() : '';
+    }
+
+    function setText(root, attr, value) {
+        var el = root.querySelector('[' + attr + ']');
+        if (el) el.textContent = value;
+    }
+
+    var nextHome = null;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.team'), function (team) {
+        var fixtures = Array.prototype.slice.call(team.querySelectorAll('.fixture'));
+
+        // Racha: últimos 5 partidos jugados
+        var played = fixtures.filter(function (f) { return f.classList.contains('is-played'); });
+        var form = team.querySelector('[data-form]');
+        if (form && played.length) {
+            played.slice(-5).forEach(function (f) {
+                var score = f.querySelector('.fixture__side');
+                var win = score.classList.contains('is-win');
+                var desc = (win ? 'Victoria ' : 'Derrota ') + score.textContent.trim() +
+                    ' contra ' + textOf(f, '.fixture__rival') + ' (' + textOf(f, '.fixture__date') + ')';
+                var item = document.createElement('li');
+                item.className = 'form__item ' + (win ? 'is-win' : 'is-loss');
+                item.textContent = win ? 'V' : 'D';
+                item.title = desc;
+                item.setAttribute('aria-label', desc);
+                form.appendChild(item);
+            });
+            form.closest('.form-row').hidden = false;
+        }
+
+        // Próximo partido (el primero sin jugar cuya fecha no ha pasado)
+        var next = null;
+        fixtures.forEach(function (f) {
+            if (f.classList.contains('is-played')) return;
+            var date = matchDate(f);
+            if (date.getTime() + MATCH_DURATION < now) {
+                f.classList.add('is-past');
+                return;
+            }
+            if (!next) {
+                next = f;
+                f.classList.add('is-next');
+            }
+            if (f.getAttribute('data-home') === 'true' && (!nextHome || date < nextHome.date)) {
+                nextHome = { fixture: f, date: date, league: team.getAttribute('data-league') };
+            }
+        });
+
+        var box = team.querySelector('[data-next]');
+        if (box) {
+            if (next) {
+                setText(box, 'data-next-rival', textOf(next, '.fixture__rival'));
+                setText(box, 'data-next-date', formatMatchDate(matchDate(next)));
+                setText(box, 'data-next-where', next.getAttribute('data-home') === 'true' ? 'En casa' : 'Fuera');
+                setText(box, 'data-next-venue', textOf(next, '.fixture__meta'));
+            } else {
+                box.hidden = true; // temporada terminada
+            }
+        }
+    });
+
+    var homeBox = document.querySelector('[data-home-match]');
+    if (homeBox) {
+        if (nextHome) {
+            setText(homeBox, 'data-hm-rival', textOf(nextHome.fixture, '.fixture__rival'));
+            setText(homeBox, 'data-hm-date', formatMatchDate(nextHome.date));
+            setText(homeBox, 'data-hm-league', nextHome.league);
+        } else {
+            homeBox.hidden = true;
+        }
+    }
+
+
+    /* ---------- Año actual en el pie ---------- */
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+})();

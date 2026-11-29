@@ -4,16 +4,643 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="icon" type="image/x-icon" href="/resources/img/logoParla.jpeg">
+    <title>TM Parla · Club de Tenis de Mesa</title>
+    <meta name="description" content="Club de Tenis de Mesa TM Parla, en el Pabellón Vicente del Bosque (Parla, Madrid). Horarios, tarifas y nuestros equipos One Vision Parla en División de Honor y Primera División.">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Vista previa al compartir en redes / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TM Parla · Club de Tenis de Mesa">
+    <meta property="og:description" content="Escuela, entrenamientos y equipos en liga nacional. Pabellón Vicente del Bosque, Parla (Madrid).">
+
+    <link rel="icon" type="image/jpeg" href="resources/img/logoParla.jpeg">
+    <link rel="apple-touch-icon" href="resources/img/logoParla.jpeg">
+
+    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <title>TM Parla</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/main.js" defer></script>
+
+    <!-- Datos del club para Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SportsClub",
+        "name": "TM Parla · Club de Tenis de Mesa",
+        "sport": "Tenis de mesa",
+        "email": "tmparla@hotmail.com",
+        "telephone": "+34 615 49 23 92",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "C. Méjico, 45",
+            "postalCode": "28983",
+            "addressLocality": "Parla",
+            "addressRegion": "Madrid",
+            "addressCountry": "ES"
+        },
+        "sameAs": [
+            "https://www.instagram.com/tenismesaparla/",
+            "https://www.youtube.com/@tmparla5772"
+        ]
+    }
+    </script>
 </head>
 
 <body>
-    <h1>Club Tenis de Mesa Parla</h1>
-    <h2>Este es un club de tenis de mesa hecho para el tenis de mesa</h2>
+    <!-- Iconos (se reutilizan con <use href="#i-...">) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" /></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22 8.5a3 3 0 0 0-2.1-2.1C18 6 12 6 12 6s-6 0-7.9.4A3 3 0 0 0 2 8.5 31 31 0 0 0 1.7 12a31 31 0 0 0 .3 3.5 3 3 0 0 0 2.1 2.1C6 18 12 18 12 18s6 0 7.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .3-3.5 31 31 0 0 0-.3-3.5z" /><path d="m10 9.3 4.7 2.7-4.7 2.7z" fill="currentColor" /></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2z" /></symbol>
+        <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1z" /><path d="M14 5v14" stroke-dasharray="2 3" /></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z" /></symbol>
+    </svg>
 
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <!-- ============ CABECERA ============ -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#inicio" class="brand" aria-label="TM Parla, ir al inicio">
+                <img src="resources/img/logoParla.jpeg" alt="" width="40" height="40" class="brand__logo">
+                <span class="brand__name">TM <span class="text-pink">Parla</span></span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul class="nav__list">
+                    <li><a href="#horarios" class="nav__link">Horarios</a></li>
+                    <li><a href="#tarifas" class="nav__link">Tarifas</a></li>
+                    <li><a href="#equipos" class="nav__link">Equipos y ligas</a></li>
+                    <li><a href="#contacto" class="nav__link">Contacto</a></li>
+                </ul>
+                <a href="#contacto" class="btn btn--primary nav__cta">Únete al club</a>
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- ============ PORTADA ============ -->
+        <section class="hero" id="inicio">
+            <div class="hero__bg" aria-hidden="true"></div>
+
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <p class="eyebrow reveal"><span class="eyebrow__dot"></span>Club de Tenis de Mesa · Parla, Madrid</p>
+
+                    <h1 class="hero__title reveal">Vive el <span class="text-pink">tenis de mesa</span> en Parla</h1>
+
+                    <p class="hero__text reveal">
+                        Escuela para todas las edades, entrenamientos para todos los niveles y dos equipos en liga nacional,
+                        uno de ellos en División de Honor. Ven a conocernos: la primera clase es gratis.
+                    </p>
+
+                    <div class="hero__actions reveal">
+                        <a href="#horarios" class="btn btn--primary">
+                            Ver horarios
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                        </a>
+                        <a href="#tarifas" class="btn btn--ghost">Consultar tarifas</a>
+                    </div>
+
+                    <!-- ✏️ EDITAR: cifras del club (socios y días de entreno) -->
+                    <ul class="stats reveal">
+                        <li class="stat">
+                            <span class="stat__value"><span data-count="120">120</span><span class="text-pink">+</span></span>
+                            <span class="stat__label">Socios</span>
+                        </li>
+                        <li class="stat">
+                            <span class="stat__value"><span data-count="2">2</span></span>
+                            <span class="stat__label">Equipos nacionales</span>
+                        </li>
+                        <li class="stat">
+                            <span class="stat__value"><span data-count="6">6</span></span>
+                            <span class="stat__label">Días de entreno</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="logo-orb">
+                        <div class="logo-orb__orbit">
+                            <div class="logo-orb__ring"></div>
+                            <span class="logo-orb__ball"></span>
+                        </div>
+                        <img src="resources/img/logoParla.jpeg" alt="" class="logo-orb__img" width="1024" height="1024">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CINTA ANIMADA ============ -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__band">
+                <div class="marquee__track">
+                    <span>Tenis de mesa</span><span class="marquee__sep">●</span>
+                    <span>Escuela</span><span class="marquee__sep">●</span>
+                    <span>Competición</span><span class="marquee__sep">●</span>
+                    <span>División de Honor</span><span class="marquee__sep">●</span>
+                    <span>TM Parla</span><span class="marquee__sep">●</span>
+                    <!-- copia exacta para que el bucle no se note -->
+                    <span>Tenis de mesa</span><span class="marquee__sep">●</span>
+                    <span>Escuela</span><span class="marquee__sep">●</span>
+                    <span>Competición</span><span class="marquee__sep">●</span>
+                    <span>División de Honor</span><span class="marquee__sep">●</span>
+                    <span>TM Parla</span><span class="marquee__sep">●</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ HORARIOS ============ -->
+        <section class="section" id="horarios">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__tag">01 — Horarios</span>
+                    <h2 class="section__title">Horarios de <span class="text-pink">entrenamiento</span></h2>
+                    <p class="section__text">Grupos por edad y nivel de lunes a sábado. Filtra por tu grupo para ver cuándo te toca.</p>
+                </header>
+
+                <div class="filters reveal" role="group" aria-label="Filtrar horarios por grupo">
+                    <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Todos</button>
+                    <button type="button" class="chip" data-filter="escuela" aria-pressed="false"><span class="swatch"></span>Escuela</button>
+                    <button type="button" class="chip" data-filter="adultos" aria-pressed="false"><span class="swatch"></span>Adultos</button>
+                    <button type="button" class="chip" data-filter="competicion" aria-pressed="false"><span class="swatch"></span>Competición</button>
+                    <button type="button" class="chip" data-filter="libre" aria-pressed="false"><span class="swatch"></span>Juego libre</button>
+                </div>
+
+                <!-- ✏️ EDITAR: horarios reales.
+                     data-day: 1 = lunes ... 6 = sábado (sirve para marcar "Hoy").
+                     data-group: escuela | adultos | competicion | libre -->
+                <div class="schedule">
+                    <article class="day reveal" data-day="1">
+                        <header class="day__head">
+                            <h3 class="day__name">Lunes</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="escuela"><span class="session__time">17:30 – 19:00</span><span class="session__name">Escuela infantil</span></li>
+                            <li class="session" data-group="adultos"><span class="session__time">19:00 – 20:30</span><span class="session__name">Adultos iniciación</span></li>
+                            <li class="session" data-group="competicion"><span class="session__time">20:30 – 22:00</span><span class="session__name">Competición</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="day reveal" data-day="2">
+                        <header class="day__head">
+                            <h3 class="day__name">Martes</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="escuela"><span class="session__time">17:30 – 19:00</span><span class="session__name">Escuela juvenil</span></li>
+                            <li class="session" data-group="libre"><span class="session__time">19:00 – 21:00</span><span class="session__name">Juego libre</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="day reveal" data-day="3">
+                        <header class="day__head">
+                            <h3 class="day__name">Miércoles</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="escuela"><span class="session__time">17:30 – 19:00</span><span class="session__name">Escuela infantil</span></li>
+                            <li class="session" data-group="adultos"><span class="session__time">19:00 – 20:30</span><span class="session__name">Adultos perfeccionamiento</span></li>
+                            <li class="session" data-group="competicion"><span class="session__time">20:30 – 22:00</span><span class="session__name">Competición</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="day reveal" data-day="4">
+                        <header class="day__head">
+                            <h3 class="day__name">Jueves</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="escuela"><span class="session__time">17:30 – 19:00</span><span class="session__name">Escuela juvenil</span></li>
+                            <li class="session" data-group="libre"><span class="session__time">19:00 – 21:00</span><span class="session__name">Juego libre</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="day reveal" data-day="5">
+                        <header class="day__head">
+                            <h3 class="day__name">Viernes</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="competicion"><span class="session__time">18:00 – 20:00</span><span class="session__name">Competición</span></li>
+                            <li class="session" data-group="libre"><span class="session__time">20:00 – 22:00</span><span class="session__name">Juego libre</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="day reveal" data-day="6">
+                        <header class="day__head">
+                            <h3 class="day__name">Sábado</h3>
+                            <span class="day__badge">Hoy</span>
+                        </header>
+                        <ul class="day__list">
+                            <li class="session" data-group="escuela"><span class="session__time">10:00 – 12:00</span><span class="session__name">Escuela (todas las edades)</span></li>
+                            <li class="session" data-group="libre"><span class="session__time">12:00 – 14:00</span><span class="session__name">Juego libre</span></li>
+                            <li class="session" data-group="competicion"><span class="session__time">16:00 – 20:00</span><span class="session__name">Partidos de liga</span></li>
+                        </ul>
+                    </article>
+                </div>
+
+                <p class="footnote">Domingos y festivos cerrado. Los horarios pueden variar en periodos vacacionales.</p>
+            </div>
+        </section>
+
+        <!-- ============ TARIFAS ============ -->
+        <section class="section section--alt theme-blue" id="tarifas">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__tag">02 — Tarifas</span>
+                    <h2 class="section__title">Elige tu <span class="text-accent">plan</span></h2>
+                    <p class="section__text">Cuotas mensuales sin permanencia. Empieza cuando quieras, a cualquier edad y con cualquier nivel.</p>
+                </header>
+
+                <!-- ✏️ EDITAR: precios y ventajas reales -->
+                <div class="pricing">
+                    <article class="plan reveal">
+                        <div>
+                            <h3 class="plan__name">Escuela</h3>
+                            <p class="plan__desc">Niños y jóvenes de 6 a 17 años</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">25€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>2 entrenamientos por semana</li>
+                            <li>Entrenadores titulados</li>
+                            <li>Material del club incluido</li>
+                            <li>Torneos internos de escuela</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
+                    </article>
+
+                    <article class="plan plan--featured reveal">
+                        <span class="plan__badge">Más popular</span>
+                        <div>
+                            <h3 class="plan__name">Adultos</h3>
+                            <p class="plan__desc">Aprende o mejora a tu ritmo</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">30€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>2 entrenamientos por semana</li>
+                            <li>Acceso a las sesiones de juego libre</li>
+                            <li>Grupos por nivel</li>
+                            <li>Torneos sociales del club</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--primary btn--block">Apúntate</a>
+                    </article>
+
+                    <article class="plan reveal">
+                        <div>
+                            <h3 class="plan__name">Competición</h3>
+                            <p class="plan__desc">Jugadores federados</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">40€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>Entrenamientos de competición</li>
+                            <li>Plaza en un equipo de liga</li>
+                            <li>Gestión de la licencia federativa</li>
+                            <li>Seguimiento técnico personalizado</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
+                    </article>
+                </div>
+
+                <ul class="notes">
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-ticket" /></svg></span>
+                        <span><strong>Matrícula 20€</strong>Pago único al inscribirte</span>
+                    </li>
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+                        <span><strong>Descuento familiar</strong>10% desde el segundo miembro</span>
+                    </li>
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg></span>
+                        <span><strong>Clase de prueba gratis</strong>Sin compromiso</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ EQUIPOS Y LIGAS ============ -->
+        <section class="section" id="equipos">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__tag">03 — Competición</span>
+                    <h2 class="section__title">Equipos y <span class="text-pink">ligas</span></h2>
+                    <p class="section__text">Temporada 2026/27: competimos en las ligas nacionales de la Real Federación Española de Tenis de Mesa con dos equipos bajo el nombre <strong>One Vision Parla</strong>.</p>
+                    <!-- ✏️ ACTUALIZAR la fecha cada vez que cambies los datos -->
+                    <p class="updated">Datos de la RFETM actualizados a 29/11/2026</p>
+                </header>
+
+                <!-- ✏️ CÓMO ACTUALIZAR tras cada jornada (datos en rfetm.es):
+                     1) Los números de "team__stats" (posición, puntos, ganados, perdidos).
+                     2) La tabla de clasificación.
+                     3) En el calendario, el partido jugado: añade class="is-played", cambia la sede
+                        por "En casa" o "Fuera" y pon el marcador (el NUESTRO primero) con
+                        class="fixture__side is-win" (victoria) o "fixture__side is-loss" (derrota).
+                     La racha de últimos partidos, el "Próximo partido" y el "Próximo partido en casa"
+                     se calculan solos a partir del calendario. -->
+                <div class="teams">
+
+                    <!-- ===== DIVISIÓN DE HONOR ===== -->
+                    <article class="team reveal" data-league="División de Honor">
+                        <div class="team__top">
+                            <span class="team__badge">DH</span>
+                            <span class="tag">Masculino · Grupo 1</span>
+                        </div>
+                        <div>
+                            <h3 class="team__name">One Vision Parla</h3>
+                            <p class="team__league">División de Honor Masculina</p>
+                        </div>
+
+                        <dl class="team__stats">
+                            <div class="team__stat team__stat--main"><dt>Posición</dt><dd>3º<small>/12</small></dd></div>
+                            <div class="team__stat"><dt>Puntos</dt><dd>12</dd></div>
+                            <div class="team__stat team__stat--win"><dt>Ganados</dt><dd>6</dd></div>
+                            <div class="team__stat team__stat--loss"><dt>Perdidos</dt><dd>2</dd></div>
+                        </dl>
+
+                        <div class="form-row" hidden>
+                            <span class="form-row__label">Últimos partidos</span>
+                            <ol class="form" data-form aria-label="Últimos resultados, del más antiguo al más reciente"></ol>
+                        </div>
+
+                        <div class="next" data-next>
+                            <span class="next__label">Próximo partido</span>
+                            <p class="next__rival">vs <strong data-next-rival>UBU TPF Burgos</strong></p>
+                            <p class="next__info"><span data-next-date>sábado, 12 de diciembre · 16:30</span> · <span data-next-where>Fuera</span></p>
+                            <p class="next__venue" data-next-venue>Sala de Tenis de Mesa de Burgos</p>
+                        </div>
+
+                        <div class="team__drawers">
+                            <details class="drawer">
+                                <summary>Clasificación</summary>
+                                <div class="table-wrap">
+                                    <table class="standings">
+                                        <thead>
+                                            <tr><th scope="col">#</th><th scope="col">Equipo</th><th scope="col"><abbr title="Jugados">J</abbr></th><th scope="col"><abbr title="Ganados">G</abbr></th><th scope="col"><abbr title="Perdidos">P</abbr></th><th scope="col"><abbr title="Puntos">Pts</abbr></th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>1</td><td>Fuencarral TM</td><td>9</td><td>9</td><td>0</td><td>18</td></tr>
+                                            <tr><td>2</td><td>Oroso TM Peluquería Tije</td><td>8</td><td>7</td><td>1</td><td>14</td></tr>
+                                            <tr class="is-us"><td>3</td><td>One Vision Parla</td><td>8</td><td>6</td><td>2</td><td>12</td></tr>
+                                            <tr><td>4</td><td>UBU TPF Burgos</td><td>9</td><td>5</td><td>4</td><td>10</td></tr>
+                                            <tr><td>5</td><td>ETM Torrelavega La Finca</td><td>10</td><td>4</td><td>6</td><td>8</td></tr>
+                                            <tr><td>6</td><td>Madrid Capital TM</td><td>9</td><td>4</td><td>5</td><td>8</td></tr>
+                                            <tr><td>7</td><td>Arteal</td><td>9</td><td>4</td><td>5</td><td>8</td></tr>
+                                            <tr><td>8</td><td>XFitness Drago-TT Sanse</td><td>9</td><td>4</td><td>5</td><td>8</td></tr>
+                                            <tr><td>9</td><td>Madrid C.T.M.</td><td>9</td><td>3</td><td>6</td><td>6</td></tr>
+                                            <tr><td>10</td><td>Vention Coslada</td><td>9</td><td>3</td><td>6</td><td>6</td></tr>
+                                            <tr><td>11</td><td>Progreso Móstoles Colegio Virgen de Europa</td><td>8</td><td>2</td><td>6</td><td>4</td></tr>
+                                            <tr><td>12</td><td>Visit Pontevedra</td><td>7</td><td>1</td><td>6</td><td>2</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </details>
+
+                            <details class="drawer">
+                                <summary>Calendario y resultados</summary>
+                                <ol class="fixtures">
+                                    <li class="fixture is-played" data-date="2026-10-17T17:00" data-home="true"><span class="fixture__date">17 oct</span><span class="fixture__rival">Madrid C.T.M.</span><span class="fixture__meta">En casa</span><span class="fixture__side is-loss">3-4</span></li>
+                                    <li class="fixture is-played" data-date="2026-10-24T17:00" data-home="true"><span class="fixture__date">24 oct</span><span class="fixture__rival">Fuencarral TM</span><span class="fixture__meta">En casa</span><span class="fixture__side is-loss">3-4</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-01T12:00" data-home="false"><span class="fixture__date">1 nov</span><span class="fixture__rival">Progreso Móstoles Colegio Virgen de Europa</span><span class="fixture__meta">Fuera</span><span class="fixture__side is-win">6-0</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-07T17:00" data-home="true"><span class="fixture__date">7 nov</span><span class="fixture__rival">Vention Coslada</span><span class="fixture__meta">En casa</span><span class="fixture__side is-win">5-1</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-14T10:00" data-home="false"><span class="fixture__date">14 nov</span><span class="fixture__rival">Arteal</span><span class="fixture__meta">Fuera</span><span class="fixture__side is-win">4-2</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-14T17:00" data-home="false"><span class="fixture__date">14 nov</span><span class="fixture__rival">Oroso TM Peluquería Tije</span><span class="fixture__meta">Fuera</span><span class="fixture__side is-win">4-2</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-15T10:30" data-home="false"><span class="fixture__date">15 nov</span><span class="fixture__rival">Visit Pontevedra</span><span class="fixture__meta">Fuera</span><span class="fixture__side is-win">4-2</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-28T17:00" data-home="true"><span class="fixture__date">28 nov</span><span class="fixture__rival">XFitness Drago-TT Sanse</span><span class="fixture__meta">En casa</span><span class="fixture__side is-win">4-2</span></li>
+
+                                    <li class="fixture" data-date="2026-12-12T16:30" data-home="false"><span class="fixture__date">12 dic<small>16:30</small></span><span class="fixture__rival">UBU TPF Burgos</span><span class="fixture__meta">Sala de Tenis de Mesa de Burgos</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2026-12-13T10:00" data-home="false"><span class="fixture__date">13 dic<small>10:00</small></span><span class="fixture__rival">ETM Torrelavega La Finca</span><span class="fixture__meta">Polideportivo Vicente Trueba, Torrelavega</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-01-09T17:00" data-home="true"><span class="fixture__date">9 ene<small>17:00</small></span><span class="fixture__rival">Madrid Capital TM</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-01-17T12:00" data-home="false"><span class="fixture__date">17 ene<small>12:00</small></span><span class="fixture__rival">Vention Coslada</span><span class="fixture__meta">Polideportivo La Vía, Coslada</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-01-23T17:00" data-home="true"><span class="fixture__date">23 ene<small>17:00</small></span><span class="fixture__rival">Oroso TM Peluquería Tije</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-01-31T10:00" data-home="false"><span class="fixture__date">31 ene<small>10:00</small></span><span class="fixture__rival">XFitness Drago-TT Sanse</span><span class="fixture__meta">Complejo Dep. Dehesa Boyal, San Sebastián de los Reyes</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-02-21T10:30" data-home="false"><span class="fixture__date">21 feb<small>10:30</small></span><span class="fixture__rival">Madrid Capital TM</span><span class="fixture__meta">Colegio Villamadrid, Madrid</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-03-06T17:00" data-home="true"><span class="fixture__date">6 mar<small>17:00</small></span><span class="fixture__rival">ETM Torrelavega La Finca</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-03-13T17:00" data-home="true"><span class="fixture__date">13 mar<small>17:00</small></span><span class="fixture__rival">Arteal</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-04-03T17:00" data-home="false"><span class="fixture__date">3 abr<small>17:00</small></span><span class="fixture__rival">Madrid C.T.M.</span><span class="fixture__meta">Polideportivo Orcasur, Madrid</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-04-10T17:00" data-home="true"><span class="fixture__date">10 abr<small>17:00</small></span><span class="fixture__rival">Progreso Móstoles Colegio Virgen de Europa</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-04-24T17:00" data-home="true"><span class="fixture__date">24 abr<small>17:00</small></span><span class="fixture__rival">UBU TPF Burgos</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-05-01T17:00" data-home="true"><span class="fixture__date">1 may<small>17:00</small></span><span class="fixture__rival">Visit Pontevedra</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-05-08T17:00" data-home="false"><span class="fixture__date">8 may<small>17:00</small></span><span class="fixture__rival">Fuencarral TM</span><span class="fixture__meta">CEIP Felipe II, Madrid</span><span class="fixture__side">Fuera</span></li>
+                                </ol>
+                            </details>
+                        </div>
+
+                        <a class="team__link" href="https://rfetm.es/public/resultados/2026-2027/view.php?liga=Mg==&amp;grupo=1&amp;subgrupo=S&amp;jornada=0&amp;sexo=M" target="_blank" rel="noopener">
+                            Ver en la web de la RFETM
+                            <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                        </a>
+                    </article>
+
+                    <!-- ===== PRIMERA DIVISIÓN ===== -->
+                    <article class="team reveal" data-league="Primera División">
+                        <div class="team__top">
+                            <span class="team__badge team__badge--light">1ª</span>
+                            <span class="tag">Masculino · Grupo 1</span>
+                        </div>
+                        <div>
+                            <h3 class="team__name">One Vision Parla</h3>
+                            <p class="team__league">Primera División Nacional Masculina</p>
+                        </div>
+
+                        <dl class="team__stats">
+                            <div class="team__stat team__stat--main"><dt>Posición</dt><dd>4º<small>/11</small></dd></div>
+                            <div class="team__stat"><dt>Puntos</dt><dd>8</dd></div>
+                            <div class="team__stat team__stat--win"><dt>Ganados</dt><dd>4</dd></div>
+                            <div class="team__stat team__stat--loss"><dt>Perdidos</dt><dd>3</dd></div>
+                        </dl>
+
+                        <div class="form-row" hidden>
+                            <span class="form-row__label">Últimos partidos</span>
+                            <ol class="form" data-form aria-label="Últimos resultados, del más antiguo al más reciente"></ol>
+                        </div>
+
+                        <div class="next" data-next>
+                            <span class="next__label">Próximo partido</span>
+                            <p class="next__rival">vs <strong data-next-rival>Vilagarcía Tenis de Mesa</strong></p>
+                            <p class="next__info"><span data-next-date>sábado, 12 de diciembre · 17:00</span> · <span data-next-where>Fuera</span></p>
+                            <p class="next__venue" data-next-venue>Gimnasio Colegio Areallonga, Vilagarcía de Arousa</p>
+                        </div>
+
+                        <div class="team__drawers">
+                            <details class="drawer">
+                                <summary>Clasificación</summary>
+                                <div class="table-wrap">
+                                    <table class="standings">
+                                        <thead>
+                                            <tr><th scope="col">#</th><th scope="col">Equipo</th><th scope="col"><abbr title="Jugados">J</abbr></th><th scope="col"><abbr title="Ganados">G</abbr></th><th scope="col"><abbr title="Perdidos">P</abbr></th><th scope="col"><abbr title="Puntos">Pts</abbr></th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>1</td><td>A.D. Collado Mediano</td><td>9</td><td>9</td><td>0</td><td>18</td></tr>
+                                            <tr><td>2</td><td>CTM Villa de Valdemoro</td><td>9</td><td>8</td><td>1</td><td>16</td></tr>
+                                            <tr><td>3</td><td>Madrid Capital TM</td><td>9</td><td>7</td><td>2</td><td>14</td></tr>
+                                            <tr class="is-us"><td>4</td><td>One Vision Parla</td><td>7</td><td>4</td><td>3</td><td>8</td></tr>
+                                            <tr><td>5</td><td>Conxo TM Zoolandia</td><td>8</td><td>4</td><td>4</td><td>8</td></tr>
+                                            <tr><td>6</td><td>Fuencarral TM</td><td>6</td><td>3</td><td>3</td><td>6</td></tr>
+                                            <tr><td>7</td><td>Oroso TM Madeiras Irmáns Castros</td><td>9</td><td>3</td><td>6</td><td>6</td></tr>
+                                            <tr><td>8</td><td>Panadería Santy Sin Gluten</td><td>9</td><td>3</td><td>6</td><td>6</td></tr>
+                                            <tr><td>9</td><td>C.D. Tenis de Mesa Rivas</td><td>9</td><td>2</td><td>7</td><td>4</td></tr>
+                                            <tr><td>10</td><td>Vilagarcía Tenis de Mesa</td><td>9</td><td>2</td><td>7</td><td>4</td></tr>
+                                            <tr><td>11</td><td>Visit Pontevedra</td><td>8</td><td>1</td><td>7</td><td>2</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </details>
+
+                            <details class="drawer">
+                                <summary>Calendario y resultados</summary>
+                                <ol class="fixtures">
+                                    <li class="fixture is-played" data-date="2026-10-04T10:00" data-home="true"><span class="fixture__date">4 oct</span><span class="fixture__rival">A.D. Collado Mediano</span><span class="fixture__meta">En casa</span><span class="fixture__side is-loss">2-4</span></li>
+                                    <li class="fixture is-played" data-date="2026-10-18T10:00" data-home="true"><span class="fixture__date">18 oct</span><span class="fixture__rival">Oroso TM Madeiras Irmáns Castros</span><span class="fixture__meta">En casa</span><span class="fixture__side is-loss">3-4</span></li>
+                                    <li class="fixture is-played" data-date="2026-10-24T18:00" data-home="false"><span class="fixture__date">24 oct</span><span class="fixture__rival">Fuencarral TM</span><span class="fixture__meta">Fuera</span><span class="fixture__side is-win">4-2</span></li>
+                                    <li class="fixture is-played" data-date="2026-10-31T17:00" data-home="true"><span class="fixture__date">31 oct</span><span class="fixture__rival">C.D. Tenis de Mesa Rivas</span><span class="fixture__meta">En casa</span><span class="fixture__side is-win">6-0</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-07T17:00" data-home="true"><span class="fixture__date">7 nov</span><span class="fixture__rival">CTM Villa de Valdemoro</span><span class="fixture__meta">En casa</span><span class="fixture__side is-loss">3-4</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-14T10:00" data-home="true"><span class="fixture__date">14 nov</span><span class="fixture__rival">Panadería Santy Sin Gluten</span><span class="fixture__meta">En casa</span><span class="fixture__side is-win">4-2</span></li>
+                                    <li class="fixture is-played" data-date="2026-11-28T17:00" data-home="true"><span class="fixture__date">28 nov</span><span class="fixture__rival">Conxo TM Zoolandia</span><span class="fixture__meta">En casa</span><span class="fixture__side is-win">5-1</span></li>
+
+                                    <li class="fixture" data-date="2026-12-12T17:00" data-home="false"><span class="fixture__date">12 dic<small>17:00</small></span><span class="fixture__rival">Vilagarcía Tenis de Mesa</span><span class="fixture__meta">Gimnasio Colegio Areallonga, Vilagarcía de Arousa</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2026-12-13T10:30" data-home="false"><span class="fixture__date">13 dic<small>10:30</small></span><span class="fixture__rival">Visit Pontevedra</span><span class="fixture__meta">Pabellón Príncipe Felipe, Pontevedra</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-01-09T17:00" data-home="false"><span class="fixture__date">9 ene<small>17:00</small></span><span class="fixture__rival">Madrid Capital TM</span><span class="fixture__meta">C.D. Municipal Orcasur, Madrid</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-01-16T16:00" data-home="false"><span class="fixture__date">16 ene<small>16:00</small></span><span class="fixture__rival">C.D. Tenis de Mesa Rivas</span><span class="fixture__meta">CEIP Las Cigüeñas, Rivas-Vaciamadrid</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-01-23T17:00" data-home="false"><span class="fixture__date">23 ene<small>17:00</small></span><span class="fixture__rival">CTM Villa de Valdemoro</span><span class="fixture__meta">Pabellón Juan Antonio Samaranch, Valdemoro</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-02-20T17:00" data-home="true"><span class="fixture__date">20 feb<small>17:00</small></span><span class="fixture__rival">Madrid Capital TM</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-03-06T10:00" data-home="false"><span class="fixture__date">6 mar<small>10:00</small></span><span class="fixture__rival">Panadería Santy Sin Gluten</span><span class="fixture__meta">Local Social A Solaina, Narón</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-03-06T17:00" data-home="false"><span class="fixture__date">6 mar<small>17:00</small></span><span class="fixture__rival">Conxo TM Zoolandia</span><span class="fixture__meta">Pabellón Vite Colegio, Santiago de Compostela</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-03-07T10:00" data-home="false"><span class="fixture__date">7 mar<small>10:00</small></span><span class="fixture__rival">Oroso TM Madeiras Irmáns Castros</span><span class="fixture__meta">Complexo Deportivo Juanito Amigo Ferreiro, Oroso</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-03-13T17:00" data-home="false"><span class="fixture__date">13 mar<small>17:00</small></span><span class="fixture__rival">A.D. Collado Mediano</span><span class="fixture__meta">Polideportivo Eduardo Guillén, Collado Mediano</span><span class="fixture__side">Fuera</span></li>
+                                    <li class="fixture" data-date="2027-04-03T17:00" data-home="true"><span class="fixture__date">3 abr<small>17:00</small></span><span class="fixture__rival">Fuencarral TM</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-04-10T17:00" data-home="true"><span class="fixture__date">10 abr<small>17:00</small></span><span class="fixture__rival">Visit Pontevedra</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                    <li class="fixture" data-date="2027-04-25T10:00" data-home="true"><span class="fixture__date">25 abr<small>10:00</small></span><span class="fixture__rival">Vilagarcía Tenis de Mesa</span><span class="fixture__meta">Pabellón Vicente del Bosque, Parla</span><span class="fixture__side is-home">Casa</span></li>
+                                </ol>
+                            </details>
+                        </div>
+
+                        <a class="team__link" href="https://rfetm.es/public/resultados/2026-2027/view.php?liga=Mw==&amp;grupo=1&amp;subgrupo=S&amp;jornada=0&amp;sexo=M" target="_blank" rel="noopener">
+                            Ver en la web de la RFETM
+                            <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                        </a>
+                    </article>
+                </div>
+
+                <!-- Se rellena solo con el siguiente partido en casa de cualquiera de los dos equipos -->
+                <div class="home-match reveal" data-home-match>
+                    <div>
+                        <span class="home-match__label">Ven a animarnos · Próximo partido en casa</span>
+                        <h3 class="home-match__title">One Vision Parla <span class="home-match__vs">vs</span> <span data-hm-rival>Madrid Capital TM</span></h3>
+                        <p class="home-match__meta"><span data-hm-date>sábado, 9 de enero · 17:00</span> · <span data-hm-league>División de Honor</span> · Pabellón Vicente del Bosque</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Pabell%C3%B3n%20Vicente%20del%20Bosque%2C%20C.%20M%C3%A9jico%2045%2C%2028983%20Parla%2C%20Madrid" class="btn btn--primary" target="_blank" rel="noopener">
+                        Cómo llegar
+                        <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACTO ============ -->
+        <section class="section section--tight" id="contacto">
+            <div class="container">
+                <div class="cta reveal">
+                    <div class="cta__content">
+                        <span class="section__tag section__tag--dark">04 — Únete</span>
+                        <h2 class="cta__title">¿Te apuntas a jugar?</h2>
+                        <p class="cta__text">Ven a una clase de prueba sin compromiso. Escríbenos y te contamos todo lo que necesitas saber.</p>
+                        <div class="cta__actions">
+                            <a href="https://wa.me/34615492392" class="btn btn--dark" target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+                                Escríbenos por WhatsApp
+                            </a>
+                            <a href="mailto:tmparla@hotmail.com" class="btn btn--outline-dark">Enviar email</a>
+                        </div>
+                    </div>
+
+                    <ul class="contact">
+                        <li class="contact__item">
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg></span>
+                            <span>
+                                <span class="contact__label">Dónde jugamos</span>
+                                <a class="contact__value" href="https://www.google.com/maps/search/?api=1&amp;query=Pabell%C3%B3n%20Vicente%20del%20Bosque%2C%20C.%20M%C3%A9jico%2045%2C%2028983%20Parla%2C%20Madrid" target="_blank" rel="noopener">Pabellón Vicente del Bosque</a>
+                                <span class="contact__sub">C. Méjico, 45 · 28983 Parla, Madrid</span>
+                            </span>
+                        </li>
+                        <li class="contact__item">
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg></span>
+                            <span>
+                                <span class="contact__label">Email</span>
+                                <a class="contact__value" href="mailto:tmparla@hotmail.com">tmparla@hotmail.com</a>
+                            </span>
+                        </li>
+                        <li class="contact__item">
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg></span>
+                            <span>
+                                <span class="contact__label">Teléfono</span>
+                                <a class="contact__value" href="tel:+34615492392">+34 615 49 23 92</a>
+                            </span>
+                        </li>
+                        <li class="contact__item">
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></span>
+                            <span>
+                                <span class="contact__label">Instagram</span>
+                                <a class="contact__value" href="https://www.instagram.com/tenismesaparla/" target="_blank" rel="noopener">@tenismesaparla</a>
+                            </span>
+                        </li>
+                        <li class="contact__item">
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg></span>
+                            <span>
+                                <span class="contact__label">YouTube</span>
+                                <a class="contact__value" href="https://www.youtube.com/@tmparla5772" target="_blank" rel="noopener">@tmparla5772</a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map reveal">
+                    <iframe src="https://www.google.com/maps?q=Pabell%C3%B3n%20Vicente%20del%20Bosque%2C%20C.%20M%C3%A9jico%2045%2C%2028983%20Parla%2C%20Madrid&amp;output=embed" title="Mapa del Pabellón Vicente del Bosque, Parla" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ PIE DE PÁGINA ============ -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="#inicio" class="brand" aria-label="TM Parla, volver arriba">
+                <img src="resources/img/logoParla.jpeg" alt="" width="40" height="40" class="brand__logo">
+                <span class="brand__name">TM <span class="text-pink">Parla</span></span>
+            </a>
+            <ul class="footer__links">
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#tarifas">Tarifas</a></li>
+                <li><a href="#equipos">Equipos y ligas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="footer__social">
+                <a href="https://www.instagram.com/tenismesaparla/" target="_blank" rel="noopener" aria-label="Instagram de TM Parla">
+                    <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+                </a>
+                <a href="https://www.youtube.com/@tmparla5772" target="_blank" rel="noopener" aria-label="Canal de YouTube de TM Parla">
+                    <svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg>
+                </a>
+            </div>
+            <p class="footer__copy">© <span id="year">2026</span> Club Tenis de Mesa Parla</p>
+        </div>
+    </footer>
 </body>
 
 </html>
