@@ -9,8 +9,10 @@
     /* ---------- Cabecera: fondo al hacer scroll ---------- */
     var header = document.getElementById('header');
 
+    // Coge fondo cuando se queda pegada arriba (después de pasar el banner de patrocinadores)
     function onScroll() {
-        header.classList.toggle('is-scrolled', window.scrollY > 10);
+        var stuck = window.scrollY > 0 && header.getBoundingClientRect().top <= 0;
+        header.classList.toggle('is-scrolled', stuck);
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -21,6 +23,8 @@
     var toggle = document.getElementById('menu-toggle');
 
     function setMenu(open) {
+        // El menú empieza justo debajo de la cabecera, esté donde esté
+        if (open) nav.style.setProperty('--nav-top', header.getBoundingClientRect().bottom + 'px');
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
         nav.classList.toggle('is-open', open);
@@ -259,6 +263,72 @@
         } else {
             homeBox.hidden = true;
         }
+    }
+
+
+    /* ---------- Banner de patrocinadores en bucle ----------
+       Repite los patrocinadores hasta llenar la pantalla y duplica el conjunto
+       para que el desplazamiento no tenga cortes. */
+    var sponsorBar = document.querySelector('.sponsors');
+    var sponsorTrack = document.querySelector('[data-sponsors]');
+    var SPONSOR_SPEED = 40; // píxeles por segundo
+
+    if (sponsorBar && sponsorTrack && sponsorTrack.children.length) {
+        var sponsorItems = Array.prototype.slice.call(sponsorTrack.children);
+        var lastViewWidth = 0;
+        var lastSetWidth = 0;
+
+        // Ancho de un juego completo de patrocinadores (los originales siempre van primero)
+        var measureSponsorSet = function () {
+            return sponsorItems.reduce(function (sum, item) {
+                return sum + item.getBoundingClientRect().width;
+            }, 0);
+        };
+
+        var cloneSponsor = function (item) {
+            var copy = item.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true'); // las copias no se leen dos veces
+            Array.prototype.forEach.call(copy.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+            return copy;
+        };
+
+        // Solo se vuelve a montar si cambia el ancho de la pantalla o el de los logos
+        // (así la animación no da saltos)
+        var buildSponsors = function () {
+            var viewWidth = sponsorTrack.parentElement.clientWidth;
+            var setWidth = measureSponsorSet();
+            if (!viewWidth || !setWidth) return;
+            if (viewWidth === lastViewWidth && Math.abs(setWidth - lastSetWidth) < 1) return;
+            lastViewWidth = viewWidth;
+            lastSetWidth = setWidth;
+
+            sponsorBar.classList.remove('is-ready');
+            while (sponsorTrack.firstChild) sponsorTrack.removeChild(sponsorTrack.firstChild);
+            sponsorItems.forEach(function (item) { sponsorTrack.appendChild(item); });
+
+            // Primera mitad: los patrocinadores repetidos hasta cubrir la pantalla
+            var copies = Math.max(1, Math.ceil(viewWidth / setWidth));
+            for (var i = 1; i < copies; i++) {
+                sponsorItems.forEach(function (item) { sponsorTrack.appendChild(cloneSponsor(item)); });
+            }
+            // Segunda mitad: copia exacta de la primera (la animación mueve justo una mitad)
+            Array.prototype.slice.call(sponsorTrack.children).forEach(function (item) {
+                sponsorTrack.appendChild(cloneSponsor(item));
+            });
+
+            sponsorTrack.style.animationDuration = (setWidth * copies / SPONSOR_SPEED) + 's';
+            sponsorBar.classList.add('is-ready');
+        };
+
+        buildSponsors();
+        // Por si alguna imagen no tenía medidas y cambia de tamaño al cargar
+        window.addEventListener('load', buildSponsors);
+
+        var sponsorResize;
+        window.addEventListener('resize', function () {
+            clearTimeout(sponsorResize);
+            sponsorResize = setTimeout(buildSponsors, 200);
+        });
     }
 
 

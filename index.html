@@ -44,6 +44,7 @@
         },
         "sameAs": [
             "https://www.instagram.com/tenismesaparla/",
+            "https://www.facebook.com/pages/Tenis-De-Mesa-Parla/215868678481702",
             "https://www.youtube.com/@tmparla5772"
         ]
     }
@@ -60,6 +61,8 @@
         <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" /></symbol>
         <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22 8.5a3 3 0 0 0-2.1-2.1C18 6 12 6 12 6s-6 0-7.9.4A3 3 0 0 0 2 8.5 31 31 0 0 0 1.7 12a31 31 0 0 0 .3 3.5 3 3 0 0 0 2.1 2.1C6 18 12 18 12 18s6 0 7.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .3-3.5 31 31 0 0 0-.3-3.5z" /><path d="m10 9.3 4.7 2.7-4.7 2.7z" fill="currentColor" /></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2z" /></symbol>
         <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1z" /><path d="M14 5v14" stroke-dasharray="2 3" /></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></symbol>
@@ -67,6 +70,32 @@
     </svg>
 
     <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <!-- ============ BANNER DE PATROCINADORES ============
+         ✏️ Para añadir un patrocinador: copia su imagen en resources/patrocinadores/
+         (mejor de unos 600-800 px de ancho y poco peso, como las de One Vision y Roky)
+         y añade aquí otro <li class="sponsor">. Si tiene web, envuelve la imagen en un enlace.
+         El desplazamiento y las repeticiones se hacen solos. -->
+    <aside class="sponsors" aria-label="Patrocinadores">
+        <span class="sponsors__label">Patrocinadores</span>
+        <div class="sponsors__viewport">
+            <ul class="sponsors__track" data-sponsors>
+                <li class="sponsor">
+                    <a href="https://winmoodstore.com" target="_blank" rel="noopener">
+                        <img src="resources/patrocinadores/winmood-web.jpg" alt="Winmood, especialistas en tenis de mesa" width="800" height="400">
+                    </a>
+                </li>
+                <li class="sponsor">
+                    <a href="https://www.instagram.com/onevisionoptica/" target="_blank" rel="noopener">
+                        <img src="resources/patrocinadores/one%20vision.jpg" alt="One Vision, ópticos-optometristas en Parla" width="590" height="210">
+                    </a>
+                </li>
+                <li class="sponsor">
+                    <img src="resources/patrocinadores/rocky.jpg" alt="Talleres Roky, revisiones y mecánica multimarca" width="590" height="210">
+                </li>
+            </ul>
+        </div>
+    </aside>
 
     <!-- ============ CABECERA ============ -->
     <header class="header" id="header">
@@ -79,8 +108,8 @@
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul class="nav__list">
                     <li><a href="#horarios" class="nav__link">Horarios</a></li>
-                    <li><a href="#tarifas" class="nav__link">Tarifas</a></li>
                     <li><a href="#equipos" class="nav__link">Equipos y ligas</a></li>
+                    <li><a href="#tarifas" class="nav__link">Tarifas</a></li>
                     <li><a href="#contacto" class="nav__link">Contacto</a></li>
                 </ul>
                 <a href="#contacto" class="btn btn--primary nav__cta">Únete al club</a>
@@ -260,86 +289,11 @@
             </div>
         </section>
 
-        <!-- ============ TARIFAS ============ -->
-        <section class="section section--alt theme-blue" id="tarifas">
-            <div class="container">
-                <header class="section__head reveal">
-                    <span class="section__tag">02 — Tarifas</span>
-                    <h2 class="section__title">Elige tu <span class="text-accent">plan</span></h2>
-                    <p class="section__text">Cuotas mensuales sin permanencia. Empieza cuando quieras, a cualquier edad y con cualquier nivel.</p>
-                </header>
-
-                <!-- ✏️ EDITAR: precios y ventajas reales -->
-                <div class="pricing">
-                    <article class="plan reveal">
-                        <div>
-                            <h3 class="plan__name">Escuela</h3>
-                            <p class="plan__desc">Niños y jóvenes de 6 a 17 años</p>
-                        </div>
-                        <p class="plan__price"><span class="plan__amount">25€</span><span class="plan__period">/mes</span></p>
-                        <ul class="plan__features">
-                            <li>2 entrenamientos por semana</li>
-                            <li>Entrenadores titulados</li>
-                            <li>Material del club incluido</li>
-                            <li>Torneos internos de escuela</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
-                    </article>
-
-                    <article class="plan plan--featured reveal">
-                        <span class="plan__badge">Más popular</span>
-                        <div>
-                            <h3 class="plan__name">Adultos</h3>
-                            <p class="plan__desc">Aprende o mejora a tu ritmo</p>
-                        </div>
-                        <p class="plan__price"><span class="plan__amount">30€</span><span class="plan__period">/mes</span></p>
-                        <ul class="plan__features">
-                            <li>2 entrenamientos por semana</li>
-                            <li>Acceso a las sesiones de juego libre</li>
-                            <li>Grupos por nivel</li>
-                            <li>Torneos sociales del club</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn--primary btn--block">Apúntate</a>
-                    </article>
-
-                    <article class="plan reveal">
-                        <div>
-                            <h3 class="plan__name">Competición</h3>
-                            <p class="plan__desc">Jugadores federados</p>
-                        </div>
-                        <p class="plan__price"><span class="plan__amount">40€</span><span class="plan__period">/mes</span></p>
-                        <ul class="plan__features">
-                            <li>Entrenamientos de competición</li>
-                            <li>Plaza en un equipo de liga</li>
-                            <li>Gestión de la licencia federativa</li>
-                            <li>Seguimiento técnico personalizado</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
-                    </article>
-                </div>
-
-                <ul class="notes">
-                    <li class="note reveal">
-                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-ticket" /></svg></span>
-                        <span><strong>Matrícula 20€</strong>Pago único al inscribirte</span>
-                    </li>
-                    <li class="note reveal">
-                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
-                        <span><strong>Descuento familiar</strong>10% desde el segundo miembro</span>
-                    </li>
-                    <li class="note reveal">
-                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg></span>
-                        <span><strong>Clase de prueba gratis</strong>Sin compromiso</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
         <!-- ============ EQUIPOS Y LIGAS ============ -->
         <section class="section" id="equipos">
             <div class="container">
                 <header class="section__head reveal">
-                    <span class="section__tag">03 — Competición</span>
+                    <span class="section__tag">02 — Competición</span>
                     <h2 class="section__title">Equipos y <span class="text-pink">ligas</span></h2>
                     <p class="section__text">Temporada 2026/27: competimos en las ligas nacionales de la Real Federación Española de Tenis de Mesa con dos equipos bajo el nombre <strong>One Vision Parla</strong>.</p>
                     <!-- ✏️ ACTUALIZAR la fecha cada vez que cambies los datos -->
@@ -553,6 +507,81 @@
             </div>
         </section>
 
+        <!-- ============ TARIFAS ============ -->
+        <section class="section section--alt theme-blue" id="tarifas">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__tag">03 — Tarifas</span>
+                    <h2 class="section__title">Elige tu <span class="text-accent">plan</span></h2>
+                    <p class="section__text">Cuotas mensuales sin permanencia. Empieza cuando quieras, a cualquier edad y con cualquier nivel.</p>
+                </header>
+
+                <!-- ✏️ EDITAR: precios y ventajas reales -->
+                <div class="pricing">
+                    <article class="plan reveal">
+                        <div>
+                            <h3 class="plan__name">Escuela</h3>
+                            <p class="plan__desc">Niños y jóvenes de 6 a 17 años</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">25€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>2 entrenamientos por semana</li>
+                            <li>Entrenadores titulados</li>
+                            <li>Material del club incluido</li>
+                            <li>Torneos internos de escuela</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
+                    </article>
+
+                    <article class="plan plan--featured reveal">
+                        <span class="plan__badge">Más popular</span>
+                        <div>
+                            <h3 class="plan__name">Adultos</h3>
+                            <p class="plan__desc">Aprende o mejora a tu ritmo</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">30€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>2 entrenamientos por semana</li>
+                            <li>Acceso a las sesiones de juego libre</li>
+                            <li>Grupos por nivel</li>
+                            <li>Torneos sociales del club</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--primary btn--block">Apúntate</a>
+                    </article>
+
+                    <article class="plan reveal">
+                        <div>
+                            <h3 class="plan__name">Competición</h3>
+                            <p class="plan__desc">Jugadores federados</p>
+                        </div>
+                        <p class="plan__price"><span class="plan__amount">40€</span><span class="plan__period">/mes</span></p>
+                        <ul class="plan__features">
+                            <li>Entrenamientos de competición</li>
+                            <li>Plaza en un equipo de liga</li>
+                            <li>Gestión de la licencia federativa</li>
+                            <li>Seguimiento técnico personalizado</li>
+                        </ul>
+                        <a href="#contacto" class="btn btn--ghost btn--block">Apúntate</a>
+                    </article>
+                </div>
+
+                <ul class="notes">
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-ticket" /></svg></span>
+                        <span><strong>Matrícula 20€</strong>Pago único al inscribirte</span>
+                    </li>
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-users" /></svg></span>
+                        <span><strong>Descuento familiar</strong>10% desde el segundo miembro</span>
+                    </li>
+                    <li class="note reveal">
+                        <span class="note__icon"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg></span>
+                        <span><strong>Clase de prueba gratis</strong>Sin compromiso</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
         <!-- ============ CONTACTO ============ -->
         <section class="section section--tight" id="contacto">
             <div class="container">
@@ -594,17 +623,20 @@
                             </span>
                         </li>
                         <li class="contact__item">
-                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg></span>
+                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></span>
                             <span>
-                                <span class="contact__label">Instagram</span>
-                                <a class="contact__value" href="https://www.instagram.com/tenismesaparla/" target="_blank" rel="noopener">@tenismesaparla</a>
-                            </span>
-                        </li>
-                        <li class="contact__item">
-                            <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg></span>
-                            <span>
-                                <span class="contact__label">YouTube</span>
-                                <a class="contact__value" href="https://www.youtube.com/@tmparla5772" target="_blank" rel="noopener">@tmparla5772</a>
+                                <span class="contact__label">Síguenos</span>
+                                <span class="socials">
+                                    <a class="social" href="https://www.instagram.com/tenismesaparla/" target="_blank" rel="noopener">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>Instagram
+                                    </a>
+                                    <a class="social" href="https://www.facebook.com/pages/Tenis-De-Mesa-Parla/215868678481702" target="_blank" rel="noopener">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg>Facebook
+                                    </a>
+                                    <a class="social" href="https://www.youtube.com/@tmparla5772" target="_blank" rel="noopener">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg>YouTube
+                                    </a>
+                                </span>
                             </span>
                         </li>
                     </ul>
@@ -626,13 +658,16 @@
             </a>
             <ul class="footer__links">
                 <li><a href="#horarios">Horarios</a></li>
-                <li><a href="#tarifas">Tarifas</a></li>
                 <li><a href="#equipos">Equipos y ligas</a></li>
+                <li><a href="#tarifas">Tarifas</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
             <div class="footer__social">
                 <a href="https://www.instagram.com/tenismesaparla/" target="_blank" rel="noopener" aria-label="Instagram de TM Parla">
                     <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+                </a>
+                <a href="https://www.facebook.com/pages/Tenis-De-Mesa-Parla/215868678481702" target="_blank" rel="noopener" aria-label="Facebook de TM Parla">
+                    <svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg>
                 </a>
                 <a href="https://www.youtube.com/@tmparla5772" target="_blank" rel="noopener" aria-label="Canal de YouTube de TM Parla">
                     <svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg>
