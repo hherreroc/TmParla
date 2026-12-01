@@ -355,6 +355,41 @@ button {
     border-radius: 10px;
 }
 
+/* Móvil: el logo del Ayuntamiento flota a la izquierda con un degradado
+   y los patrocinadores pasan por debajo, aprovechando todo el ancho */
+@media (max-width: 767px) {
+    .sponsors__label {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 2;
+        padding: 0 2rem 0 var(--gutter);
+        border-right: 0;
+        background: linear-gradient(90deg, #000 62%, rgba(0, 0, 0, 0));
+    }
+
+    .sponsors__label img {
+        height: calc(var(--sponsors-h) - 26px);
+    }
+
+    .sponsors__viewport {
+        /* deja sitio al logo para que el primer patrocinador empiece visible */
+        padding-left: 100px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    }
+
+    .sponsor {
+        padding-inline: .5rem;
+    }
+
+    .sponsor img {
+        height: calc(var(--sponsors-h) - 16px);
+        border-radius: 8px;
+    }
+}
+
 @keyframes sponsors-scroll {
     to {
         transform: translateX(-50%);
@@ -1001,9 +1036,80 @@ button {
     margin-top: .25rem;
 }
 
-@media (max-width: 479px) {
+/* Carteles recortados por arriba (pulsando se ven enteros): siempre en las
+   noticias pequeñas, y en la destacada solo en móvil */
+.news-card__media::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    display: none;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .85));
+    pointer-events: none;
+}
+
+.news-card__zoom {
+    z-index: 1;
+}
+
+.news-card:not(.is-featured) .news-card__media img {
+    max-height: 320px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.news-card:not(.is-featured) .news-card__media::after {
+    display: block;
+}
+
+@media (max-width: 639px) {
+    .news-card.is-featured .news-card__media img {
+        max-height: 360px;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .news-card.is-featured .news-card__media::after {
+        display: block;
+    }
+}
+
+/* Textos más compactos en móvil y tablet */
+@media (max-width: 899px) {
+    .news-card__body {
+        gap: .85rem;
+    }
+
+    .news-card__meta {
+        gap: .5rem .75rem;
+    }
+
+    .news-card__text {
+        font-size: .95rem;
+    }
+
+    .news-card__facts {
+        gap: .45rem;
+        font-size: .9rem;
+        line-height: 1.45;
+    }
+
+    .news-card__highlight {
+        align-self: stretch;
+        font-size: .88rem;
+    }
+
+    /* Los dos botones en la misma fila, repartiéndose el ancho */
     .news-card__actions .btn {
-        width: 100%;
+        flex: 1 1 auto;
+        padding-inline: 1.1rem;
+    }
+}
+
+/* En pantallas estrechas se acorta el texto del botón ("Inscríbete") */
+@media (max-width: 479px) {
+    .hide-sm {
+        display: none;
     }
 }
 
@@ -1018,7 +1124,8 @@ button {
     }
 }
 
-@media (min-width: 900px) {
+/* Desde tablet, la destacada pone el cartel entero al lado del texto */
+@media (min-width: 640px) {
     .news-card.is-featured {
         flex-direction: row;
         align-items: center;
@@ -1029,6 +1136,12 @@ button {
         margin: 1rem 0 1rem 1rem;
     }
 
+    .news-card.is-featured .news-card__body {
+        padding: 1.5rem 1.75rem;
+    }
+}
+
+@media (min-width: 900px) {
     .news-card.is-featured .news-card__body {
         padding: 2rem 2.5rem;
     }
