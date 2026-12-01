@@ -67,6 +67,9 @@
         <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1z" /><path d="M14 5v14" stroke-dasharray="2 3" /></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></symbol>
         <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z" /></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4M11 8v6M8 11h6" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></symbol>
     </svg>
 
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -76,8 +79,10 @@
          (mejor de unos 600-800 px de ancho y poco peso, como las de One Vision y Roky)
          y añade aquí otro <li class="sponsor">. Si tiene web, envuelve la imagen en un enlace.
          El desplazamiento y las repeticiones se hacen solos. -->
-    <aside class="sponsors" aria-label="Patrocinadores">
-        <span class="sponsors__label">Patrocinadores</span>
+    <aside class="sponsors" aria-label="Patrocinadores y colaboradores">
+        <div class="sponsors__label" title="Con la colaboración del Ayuntamiento de Parla">
+            <img src="resources/img/ayuntamiento-parla-web.png" alt="Ayuntamiento de Parla" width="375" height="440">
+        </div>
         <div class="sponsors__viewport">
             <ul class="sponsors__track" data-sponsors>
                 <li class="sponsor">
@@ -93,6 +98,9 @@
                 <li class="sponsor">
                     <img src="resources/patrocinadores/rocky.jpg" alt="Talleres Roky, revisiones y mecánica multimarca" width="590" height="210">
                 </li>
+                <li class="sponsor">
+                    <img src="resources/patrocinadores/talleres-jisan-web.jpg" alt="Talleres Jisan: cierres metálicos, puertas automáticas y cerrajería" width="1200" height="430">
+                </li>
             </ul>
         </div>
     </aside>
@@ -107,6 +115,7 @@
 
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul class="nav__list">
+                    <li><a href="#noticias" class="nav__link">Noticias</a></li>
                     <li><a href="#horarios" class="nav__link">Horarios</a></li>
                     <li><a href="#equipos" class="nav__link">Equipos y ligas</a></li>
                     <li><a href="#tarifas" class="nav__link">Tarifas</a></li>
@@ -134,8 +143,8 @@
                     <h1 class="hero__title reveal">Vive el <span class="text-pink">tenis de mesa</span> en Parla</h1>
 
                     <p class="hero__text reveal">
-                        Escuela para todas las edades, entrenamientos para todos los niveles y dos equipos en liga nacional,
-                        uno de ellos en División de Honor. Ven a conocernos: la primera clase es gratis.
+                        El club de Tenis de Mesa de Parla ofrece entrenamientos para todas las edades y niveles, 
+                        con entrenadores cualificados y un ambiente muy familiar. A qué esperas para conocernos!!
                     </p>
 
                     <div class="hero__actions reveal">
@@ -194,11 +203,63 @@
             </div>
         </div>
 
+        <!-- ============ NOTICIAS ============
+             ✏️ Para añadir una noticia o cartel, copia un <article class="news-card"> y cambia:
+               · La imagen: en <img> una versión ligera (unos 700 px de ancho) y en href la grande,
+                 que es la que se abre al pulsar. Sirve cualquier jpg o png, vertical u horizontal.
+               · La etiqueta, la fecha, el título y el texto. La lista, el aviso verde y los botones
+                 son opcionales: si una noticia no los necesita, bórralos.
+               · data-caduca="AAAA-MM-DD": a partir del día siguiente la noticia se oculta sola.
+                 Si no quieres que caduque, quita ese atributo.
+             Pon la más nueva la primera: se muestra en grande. Las demás van debajo en cuadrícula.
+             Si todas han caducado, la sección (y su enlace del menú) se ocultan solas. -->
+        <section class="section section--alt theme-green" id="noticias">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__tag">01 — Noticias</span>
+                    <h2 class="section__title">Últimas <span class="text-accent">noticias</span></h2>
+                </header>
+
+                <div class="news">
+                    <article class="news-card is-featured reveal" data-caduca="2026-12-30">
+                        <a class="news-card__media" href="resources/img/campamento%20parla.jpeg" data-lightbox data-lightbox-alt="Cartel del Campamento de Tecnificación Navidad 2026 del TM Parla">
+                            <img src="resources/img/campamento-parla-web.jpg" alt="Cartel del Campamento de Tecnificación Navidad 2026: 28, 29 y 30 de diciembre en Parla" width="720" height="1018" loading="lazy">
+                            <span class="news-card__zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom" /></svg>Ver cartel</span>
+                        </a>
+                        <div class="news-card__body">
+                            <div class="news-card__meta">
+                                <span class="tag tag--accent">Campus</span>
+                                <span class="news-card__date"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>28, 29 y 30 de diciembre</span>
+                            </div>
+                            <h3 class="news-card__title">Campamento de Tecnificación Navidad 2026</h3>
+                            <p class="news-card__text">Tres días de tenis de mesa en Parla con entrenadores y sparrings de primer nivel. Puedes apuntarte desde 1 hasta 6 sesiones.</p>
+                            <ul class="news-card__facts">
+                                <li><span><strong>Horario:</strong> mañanas de 10:00 a 12:30 y tardes de 16:00 a 18:30</span></li>
+                                <li><span><strong>Precio:</strong> 6 sesiones por 195 € o 1 sesión por 35 €</span></li>
+                                <li><span>Actividad grupal gratuita incluida, de 12:30 a 13:30</span></li>
+                                <li><span>Comida opcional de 14:00 a 15:30 (precio aparte)</span></li>
+                                <li><span>Por conciliación familiar, los niños pueden llegar desde las 9:00</span></li>
+                                <li><span>Descuentos especiales para socios y empadronados en Parla</span></li>
+                            </ul>
+                            <p class="news-card__highlight"><svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>Inscripción gratis al torneo del 27 de diciembre</p>
+                            <div class="news-card__actions">
+                                <a class="btn btn--primary" href="https://wa.me/34615492392?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Campamento%20de%20Tecnificaci%C3%B3n%20de%20Navidad%202026" target="_blank" rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+                                    Inscríbete por WhatsApp
+                                </a>
+                                <a class="btn btn--ghost" href="resources/img/campamento%20parla.jpeg" data-lightbox data-lightbox-alt="Cartel del Campamento de Tecnificación Navidad 2026 del TM Parla">Ver cartel</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ HORARIOS ============ -->
         <section class="section" id="horarios">
             <div class="container">
                 <header class="section__head reveal">
-                    <span class="section__tag">01 — Horarios</span>
+                    <span class="section__tag">02 — Horarios</span>
                     <h2 class="section__title">Horarios de <span class="text-pink">entrenamiento</span></h2>
                     <p class="section__text">Grupos por edad y nivel de lunes a sábado. Filtra por tu grupo para ver cuándo te toca.</p>
                 </header>
@@ -292,13 +353,22 @@
         <!-- ============ EQUIPOS Y LIGAS ============ -->
         <section class="section" id="equipos">
             <div class="container">
-                <header class="section__head reveal">
-                    <span class="section__tag">02 — Competición</span>
-                    <h2 class="section__title">Equipos y <span class="text-pink">ligas</span></h2>
-                    <p class="section__text">Temporada 2026/27: competimos en las ligas nacionales de la Real Federación Española de Tenis de Mesa con dos equipos bajo el nombre <strong>One Vision Parla</strong>.</p>
-                    <!-- ✏️ ACTUALIZAR la fecha cada vez que cambies los datos -->
-                    <p class="updated">Datos de la RFETM actualizados a 29/11/2026</p>
-                </header>
+                <div class="teams-intro">
+                    <header class="section__head reveal">
+                        <span class="section__tag">03 — Competición</span>
+                        <h2 class="section__title">Equipos y <span class="text-pink">ligas</span></h2>
+                        <p class="section__text">Temporada 2026/27: competimos en las ligas nacionales de la Real Federación Española de Tenis de Mesa con dos equipos bajo el nombre <strong>One Vision Parla</strong>.</p>
+                        <!-- ✏️ ACTUALIZAR la fecha cada vez que cambies los datos -->
+                        <p class="updated">Datos de la RFETM actualizados a 29/11/2026</p>
+                    </header>
+
+                    <!-- Patrocinador que da nombre a los equipos -->
+                    <a class="main-sponsor reveal" href="https://www.instagram.com/onevisionoptica/" target="_blank" rel="noopener">
+                        <span class="main-sponsor__label">Patrocinador principal</span>
+                        <img src="resources/patrocinadores/one%20vision.jpg" alt="One Vision, ópticos-optometristas en Parla" width="590" height="210" loading="lazy">
+                        <span class="main-sponsor__text">Nuestros equipos compiten como <strong>One Vision Parla</strong> gracias a One Vision, ópticos-optometristas en Parla.</span>
+                    </a>
+                </div>
 
                 <!-- ✏️ CÓMO ACTUALIZAR tras cada jornada (datos en rfetm.es):
                      1) Los números de "team__stats" (posición, puntos, ganados, perdidos).
@@ -511,7 +581,7 @@
         <section class="section section--alt theme-blue" id="tarifas">
             <div class="container">
                 <header class="section__head reveal">
-                    <span class="section__tag">03 — Tarifas</span>
+                    <span class="section__tag">04 — Tarifas</span>
                     <h2 class="section__title">Elige tu <span class="text-accent">plan</span></h2>
                     <p class="section__text">Cuotas mensuales sin permanencia. Empieza cuando quieras, a cualquier edad y con cualquier nivel.</p>
                 </header>
@@ -587,15 +657,15 @@
             <div class="container">
                 <div class="cta reveal">
                     <div class="cta__content">
-                        <span class="section__tag section__tag--dark">04 — Únete</span>
-                        <h2 class="cta__title">¿Te apuntas a jugar?</h2>
+                        <span class="section__tag">05 — Únete</span>
+                        <h2 class="cta__title">¿Te apuntas a <span class="text-pink">jugar</span>?</h2>
                         <p class="cta__text">Ven a una clase de prueba sin compromiso. Escríbenos y te contamos todo lo que necesitas saber.</p>
-                        <div class="cta__actions">
-                            <a href="https://wa.me/34615492392" class="btn btn--dark" target="_blank" rel="noopener">
+                        <div class="cta__actions theme-green">
+                            <a href="https://wa.me/34615492392" class="btn btn--primary" target="_blank" rel="noopener">
                                 <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
                                 Escríbenos por WhatsApp
                             </a>
-                            <a href="mailto:tmparla@hotmail.com" class="btn btn--outline-dark">Enviar email</a>
+                            <a href="mailto:tmparla@hotmail.com" class="btn btn--ghost">Enviar email</a>
                         </div>
                     </div>
 
@@ -657,6 +727,7 @@
                 <span class="brand__name">TM <span class="text-pink">Parla</span></span>
             </a>
             <ul class="footer__links">
+                <li><a href="#noticias">Noticias</a></li>
                 <li><a href="#horarios">Horarios</a></li>
                 <li><a href="#equipos">Equipos y ligas</a></li>
                 <li><a href="#tarifas">Tarifas</a></li>
@@ -676,6 +747,14 @@
             <p class="footer__copy">© <span id="year">2026</span> Club Tenis de Mesa Parla</p>
         </div>
     </footer>
+
+    <!-- Visor para ver los carteles en grande -->
+    <dialog class="lightbox" id="lightbox" aria-label="Imagen ampliada">
+        <button class="lightbox__close" type="button" aria-label="Cerrar">
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <img class="lightbox__img" alt="">
+    </dialog>
 </body>
 
 </html>

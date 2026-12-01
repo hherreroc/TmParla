@@ -27,20 +27,26 @@
     --pink-a20: rgba(244, 72, 204, .20);
     --pink-a40: rgba(244, 72, 204, .40);
 
+    /* Color secundario del club */
+    --green: #008a02;
+    --green-dark: #006e02;
+    --green-light: #3fcf42;   /* versión clara, para textos sobre fondo oscuro */
+
     /* Colores de apoyo */
     --blue: #4f8cff;
     --blue-light: #8fb6ff;
-    --green: #22c55e;
-    --green-light: #4ade80;
     --red: #f43f5e;
     --red-light: #fb7185;
-    --amber: #fbbf24;
 
     /* Color de acento: rosa por defecto. Una sección puede cambiarlo
-       (por ejemplo .theme-blue en Tarifas) y sus botones, etiquetas
-       y detalles cambian solos. */
+       (.theme-green en Noticias, .theme-blue en Tarifas) y sus botones,
+       etiquetas y detalles cambian solos.
+       --accent: fondos y bordes · --accent-text: textos sobre oscuro
+       --accent-ink: texto encima del color · --accent-hover: botón al pasar el ratón */
     --accent: var(--pink);
-    --accent-light: var(--pink-light);
+    --accent-text: var(--pink);
+    --accent-ink: #000;
+    --accent-hover: var(--pink-light);
     --accent-rgb: 244, 72, 204;
 
     /* Fondos y texto */
@@ -55,7 +61,7 @@
     /* Colores de cada grupo en los horarios */
     --g-escuela: var(--pink);
     --g-adultos: var(--blue);
-    --g-competicion: var(--amber);
+    --g-competicion: var(--green-light);
     --g-libre: #e4e4e7;
 
     /* Tipografías */
@@ -68,7 +74,7 @@
     --container: 1200px;
     --gutter: 16px;
     --header-h: 68px;
-    --sponsors-h: 64px;
+    --sponsors-h: 96px;       /* alto del banner de patrocinadores (móvil) */
 
     --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -77,7 +83,7 @@
     :root {
         --gutter: 32px;
         --header-h: 76px;
-        --sponsors-h: 88px;
+        --sponsors-h: 132px;  /* alto del banner de patrocinadores (escritorio) */
     }
 }
 
@@ -170,14 +176,25 @@ button {
 }
 
 .text-accent {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 /* Variante azul (se usa en Tarifas) */
 .theme-blue {
     --accent: var(--blue);
-    --accent-light: var(--blue-light);
+    --accent-text: var(--blue);
+    --accent-ink: #000;
+    --accent-hover: var(--blue-light);
     --accent-rgb: 79, 140, 255;
+}
+
+/* Variante verde, el color secundario del club (se usa en Noticias) */
+.theme-green {
+    --accent: var(--green);
+    --accent-text: var(--green-light);
+    --accent-ink: #fff;
+    --accent-hover: var(--green-dark);
+    --accent-rgb: 0, 138, 2;
 }
 
 .icon {
@@ -236,12 +253,12 @@ button {
 
 .btn--primary {
     background: var(--accent);
-    color: #000;
+    color: var(--accent-ink);
     box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), .4);
 }
 
 .btn--primary:hover {
-    background: var(--accent-light);
+    background: var(--accent-hover);
     box-shadow: 0 16px 40px -10px rgba(var(--accent-rgb), .6);
 }
 
@@ -253,25 +270,7 @@ button {
 
 .btn--ghost:hover {
     border-color: var(--accent);
-    color: var(--accent);
-}
-
-.btn--dark {
-    background: #000;
-    color: #fff;
-}
-
-.btn--dark:hover {
-    background: #1c1c1f;
-}
-
-.btn--outline-dark {
-    border-color: rgba(0, 0, 0, .4);
-    color: #000;
-}
-
-.btn--outline-dark:hover {
-    background: rgba(0, 0, 0, .08);
+    color: var(--accent-text);
 }
 
 .btn--block {
@@ -289,27 +288,19 @@ button {
     border-bottom: 1px solid var(--border);
 }
 
+/* Logo del Ayuntamiento, fijo a la izquierda del banner */
 .sponsors__label {
-    display: none;
+    display: flex;
     flex: none;
     align-items: center;
-    gap: .55rem;
     height: 100%;
-    padding: 0 1.25rem 0 var(--gutter);
+    padding: 0 1rem 0 var(--gutter);
     border-right: 1px solid var(--border);
-    color: var(--muted);
-    font-size: .66rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
 }
 
-.sponsors__label::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--pink);
+.sponsors__label img {
+    width: auto;
+    height: calc(var(--sponsors-h) - 20px);
 }
 
 .sponsors__viewport {
@@ -320,8 +311,8 @@ button {
     align-items: center;
     overflow: hidden;
     /* Difumina los bordes para que los logos entren y salgan suavemente */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent);
 }
 
 .sponsors__track {
@@ -342,12 +333,12 @@ button {
 
 .sponsor {
     flex: none;
-    padding-inline: .6rem;
+    padding-inline: .75rem;
 }
 
 .sponsor a {
     display: block;
-    border-radius: 8px;
+    border-radius: 10px;
     transition: transform .25s var(--ease);
 }
 
@@ -359,9 +350,9 @@ button {
     display: block;
     width: auto;
     max-width: none;
-    height: calc(var(--sponsors-h) - 18px);
+    height: calc(var(--sponsors-h) - 20px);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 @keyframes sponsors-scroll {
@@ -372,15 +363,19 @@ button {
 
 @media (min-width: 768px) {
     .sponsors__label {
-        display: flex;
+        padding-right: 1.5rem;
+    }
+
+    .sponsors__label img {
+        height: calc(var(--sponsors-h) - 28px);
     }
 
     .sponsor {
-        padding-inline: .8rem;
+        padding-inline: 1.1rem;
     }
 
     .sponsor img {
-        height: calc(var(--sponsors-h) - 22px);
+        height: calc(var(--sponsors-h) - 28px);
     }
 }
 
@@ -814,6 +809,13 @@ button {
         var(--surface);
 }
 
+.section--alt.theme-green {
+    background:
+        radial-gradient(50% 60% at 95% 0%, rgba(0, 138, 2, .18), transparent 70%),
+        radial-gradient(40% 50% at 0% 100%, rgba(0, 138, 2, .10), transparent 70%),
+        var(--surface);
+}
+
 .section--tight {
     padding-block: clamp(3rem, 6vw, 5rem);
 }
@@ -828,7 +830,7 @@ button {
     align-items: center;
     gap: .7rem;
     margin-bottom: 1rem;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: .78rem;
     font-weight: 600;
     letter-spacing: .14em;
@@ -840,10 +842,6 @@ button {
     width: 24px;
     height: 2px;
     background: currentColor;
-}
-
-.section__tag--dark {
-    color: #000;
 }
 
 .section__title {
@@ -864,6 +862,237 @@ button {
     margin-top: 1.5rem;
     color: var(--muted);
     font-size: .85rem;
+}
+
+
+/* ---------- 7b. Noticias ---------- */
+.news {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+}
+
+/* Imagen o cartel: al pulsar se abre en grande */
+.news-card__media {
+    position: relative;
+    display: block;
+    margin: .75rem .75rem 0;
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 8px);
+    background: #000;
+}
+
+.news-card__media img {
+    width: 100%;
+    transition: transform .6s var(--ease);
+}
+
+.news-card__media:hover img {
+    transform: scale(1.03);
+}
+
+.news-card__zoom {
+    position: absolute;
+    right: .75rem;
+    bottom: .75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .85rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.news-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.news-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+
+.tag--accent {
+    border-color: rgba(var(--accent-rgb), .6);
+    color: var(--accent-text);
+}
+
+.news-card__date {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 500;
+}
+
+.news-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.news-card__text {
+    color: var(--muted);
+}
+
+.news-card__facts {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .95rem;
+}
+
+.news-card__facts li {
+    display: flex;
+    gap: .65rem;
+}
+
+.news-card__facts li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: .6em;
+    border-radius: 50%;
+    background: var(--accent-text);
+}
+
+.news-card__highlight {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: .55rem;
+    padding: .6rem 1rem;
+    border: 1px solid rgba(var(--accent-rgb), .6);
+    border-radius: 12px;
+    background: rgba(var(--accent-rgb), .16);
+    color: var(--accent-text);
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+.news-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .25rem;
+}
+
+@media (max-width: 479px) {
+    .news-card__actions .btn {
+        width: 100%;
+    }
+}
+
+@media (min-width: 768px) {
+    .news {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* La noticia destacada ocupa todo el ancho */
+    .news-card.is-featured {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 900px) {
+    .news-card.is-featured {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .news-card.is-featured .news-card__media {
+        flex: 0 0 min(40%, 400px);
+        margin: 1rem 0 1rem 1rem;
+    }
+
+    .news-card.is-featured .news-card__body {
+        padding: 2rem 2.5rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .news {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Visor de imágenes a pantalla completa */
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+}
+
+.lightbox[open] {
+    display: grid;
+    place-items: center;
+}
+
+.lightbox::backdrop {
+    background: rgba(0, 0, 0, .88);
+}
+
+.lightbox__img {
+    width: auto;
+    max-width: min(100%, 900px);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
+
+.lightbox__close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    transition: background-color .2s, color .2s;
+}
+
+.lightbox__close:hover {
+    background: var(--pink);
+    color: #000;
+}
+
+body:has(.lightbox[open]) {
+    overflow: hidden;
 }
 
 
@@ -1196,6 +1425,75 @@ button {
     background: var(--pink);
 }
 
+/* Cabecera de la sección + patrocinador principal */
+.teams-intro {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.teams-intro .section__head {
+    margin-bottom: 0;
+}
+
+.main-sponsor {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    padding: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition: border-color .3s, transform .3s var(--ease);
+}
+
+.main-sponsor:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+}
+
+.main-sponsor__label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.main-sponsor__label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-light);
+}
+
+.main-sponsor img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.main-sponsor__text {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+.main-sponsor__text strong {
+    color: var(--text);
+}
+
+@media (min-width: 960px) {
+    .teams-intro {
+        grid-template-columns: 1fr minmax(0, 420px);
+        align-items: end;
+        gap: 3rem;
+    }
+}
+
 .teams {
     display: grid;
     grid-template-columns: 1fr;
@@ -1374,7 +1672,7 @@ button {
 
 .form__item.is-win {
     background: var(--green);
-    color: #000;
+    color: #fff;
 }
 
 .form__item.is-loss {
@@ -1624,8 +1922,8 @@ button {
 }
 
 .fixture__side.is-win {
-    background: rgba(34, 197, 94, .14);
-    border-color: rgba(34, 197, 94, .5);
+    background: rgba(0, 138, 2, .18);
+    border-color: rgba(0, 138, 2, .7);
     color: var(--green-light);
 }
 
@@ -1725,9 +2023,10 @@ button {
     display: grid;
     gap: 2.5rem;
     padding: clamp(1.75rem, 6vw, 4rem);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
-    background: var(--pink);
-    color: #000;
+    background: linear-gradient(135deg, #2a2a30 0%, #1d1d21 100%);
+    color: var(--text);
 }
 
 /* Círculos decorativos (como una pelota) */
@@ -1737,7 +2036,7 @@ button {
     position: absolute;
     z-index: -1;
     border-radius: 50%;
-    border: 2px solid rgba(0, 0, 0, .12);
+    border: 2px solid rgba(255, 255, 255, .06);
 }
 
 .cta::before {
@@ -1765,7 +2064,7 @@ button {
 .cta__text {
     max-width: 42ch;
     margin: 1rem 0 2rem;
-    color: rgba(0, 0, 0, .78);
+    color: var(--muted);
     font-size: 1.05rem;
 }
 

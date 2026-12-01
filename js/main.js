@@ -57,6 +57,33 @@
     else if (desktop.addListener) desktop.addListener(onDesktopChange);
 
 
+    /* ---------- Noticias: caducidad y noticia destacada ----------
+       Una noticia con data-caduca="AAAA-MM-DD" se oculta a partir del día siguiente.
+       La primera que quede visible se muestra en grande. Si no queda ninguna,
+       se ocultan la sección y sus enlaces del menú. */
+    var newsSection = document.getElementById('noticias');
+    if (newsSection) {
+        var newsCards = Array.prototype.slice.call(newsSection.querySelectorAll('.news-card'));
+        var nowDate = new Date();
+
+        newsCards.forEach(function (card) {
+            var until = card.getAttribute('data-caduca');
+            if (until && new Date(until + 'T23:59:59') < nowDate) card.hidden = true;
+            card.classList.remove('is-featured');
+        });
+
+        var visibleNews = newsCards.filter(function (card) { return !card.hidden; });
+        if (visibleNews.length) {
+            visibleNews[0].classList.add('is-featured');
+        } else {
+            newsSection.hidden = true;
+            Array.prototype.forEach.call(document.querySelectorAll('a[href="#noticias"]'), function (link) {
+                (link.closest('li') || link).hidden = true;
+            });
+        }
+    }
+
+
     /* ---------- Resaltar la sección activa en el menú ---------- */
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
     var spySections = ['inicio'].concat(navLinks.map(function (l) {
@@ -271,7 +298,7 @@
        para que el desplazamiento no tenga cortes. */
     var sponsorBar = document.querySelector('.sponsors');
     var sponsorTrack = document.querySelector('[data-sponsors]');
-    var SPONSOR_SPEED = 40; // píxeles por segundo
+    var SPONSOR_SPEED = 50; // píxeles por segundo (más alto = más rápido)
 
     if (sponsorBar && sponsorTrack && sponsorTrack.children.length) {
         var sponsorItems = Array.prototype.slice.call(sponsorTrack.children);
@@ -328,6 +355,33 @@
         window.addEventListener('resize', function () {
             clearTimeout(sponsorResize);
             sponsorResize = setTimeout(buildSponsors, 200);
+        });
+    }
+
+
+    /* ---------- Visor de carteles ----------
+       Cualquier enlace con data-lightbox abre su imagen (href) en grande.
+       Si el navegador no lo soporta, el enlace abre la imagen normalmente. */
+    var lightbox = document.getElementById('lightbox');
+    if (lightbox && typeof lightbox.showModal === 'function') {
+        var lightboxImg = lightbox.querySelector('.lightbox__img');
+
+        document.addEventListener('click', function (e) {
+            var trigger = e.target.closest('[data-lightbox]');
+            if (!trigger) return;
+            e.preventDefault();
+            lightboxImg.src = trigger.getAttribute('href');
+            lightboxImg.alt = trigger.getAttribute('data-lightbox-alt') || '';
+            lightbox.showModal();
+        });
+
+        // Se cierra con la X, con Escape o pulsando fuera de la imagen
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox || e.target.closest('.lightbox__close')) lightbox.close();
+        });
+
+        lightbox.addEventListener('close', function () {
+            lightboxImg.removeAttribute('src');
         });
     }
 
