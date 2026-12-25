@@ -75,6 +75,10 @@
         var visibleNews = newsCards.filter(function (card) { return !card.hidden; });
         if (visibleNews.length) {
             visibleNews[0].classList.add('is-featured');
+            // Columnas en escritorio: 3, o 2 si solo hay dos noticias pequeñas
+            var smallNews = visibleNews.length - 1;
+            var newsGrid = newsSection.querySelector('.news');
+            if (newsGrid && smallNews > 0 && smallNews < 3) newsGrid.style.setProperty('--news-cols', '2');
         } else {
             newsSection.hidden = true;
             Array.prototype.forEach.call(document.querySelectorAll('a[href="#noticias"]'), function (link) {
@@ -383,6 +387,86 @@
         lightbox.addEventListener('close', function () {
             lightboxImg.removeAttribute('src');
         });
+    }
+
+
+    /* ---------- Torneos: buscador de jugador@s y filtro por hora ----------
+       Funciona solo con los grupos que haya en torneos.html (.group dentro de [data-groups]). */
+    var groupsWrap = document.querySelector('[data-groups]');
+    if (groupsWrap) {
+        var groupCards = Array.prototype.slice.call(groupsWrap.querySelectorAll('.group'));
+        var playerSearch = document.getElementById('player-search');
+        var turnoChips = document.querySelectorAll('[data-turno-filter]');
+        var searchResult = document.getElementById('search-result');
+        var groupsEmpty = document.getElementById('groups-empty');
+        var turno = 'all';
+
+        // Sin tildes ni mayúsculas, para que "ivan" encuentre a "Iván"
+        var simplify = function (text) {
+            return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+        };
+
+        groupCards.forEach(function (group) {
+            Array.prototype.forEach.call(group.querySelectorAll('li'), function (player) {
+                player.setAttribute('data-name', simplify(player.textContent));
+            });
+        });
+
+        var filterGroups = function () {
+            var words = playerSearch ? simplify(playerSearch.value).split(/\s+/).filter(Boolean) : [];
+            var found = [];
+            var shown = 0;
+
+            groupCards.forEach(function (group) {
+                var inTurno = turno === 'all' || group.getAttribute('data-turno') === turno;
+                var hasMatch = false;
+
+                Array.prototype.forEach.call(group.querySelectorAll('li'), function (player) {
+                    var name = player.getAttribute('data-name');
+                    var match = words.length > 0 && words.every(function (w) { return name.indexOf(w) !== -1; });
+                    player.classList.toggle('is-match', match);
+                    if (match) {
+                        hasMatch = true;
+                        if (inTurno) found.push({ player: player, group: group });
+                    }
+                });
+
+                var visible = inTurno && (!words.length || hasMatch);
+                group.hidden = !visible;
+                group.classList.toggle('is-found', words.length > 0 && visible);
+                if (visible) shown++;
+            });
+
+            if (groupsEmpty) groupsEmpty.hidden = shown > 0;
+            if (!searchResult) return;
+
+            if (found.length === 1) {
+                var hit = found[0];
+                searchResult.textContent = hit.player.textContent.trim() + ' juega en el ' +
+                    textOf(hit.group, '.group__name') + ' a las ' + textOf(hit.group, '.group__time') + '.';
+            } else if (found.length > 1) {
+                searchResult.textContent = found.length + ' jugador@s coinciden con tu búsqueda.';
+            } else {
+                searchResult.textContent = '';
+            }
+        };
+
+        if (playerSearch) playerSearch.addEventListener('input', filterGroups);
+
+        Array.prototype.forEach.call(turnoChips, function (chip) {
+            chip.addEventListener('click', function () {
+                turno = chip.getAttribute('data-turno-filter');
+                Array.prototype.forEach.call(turnoChips, function (c) {
+                    var active = c === chip;
+                    c.classList.toggle('is-active', active);
+                    c.setAttribute('aria-pressed', String(active));
+                });
+                filterGroups();
+            });
+        });
+
+        // Si el navegador recuerda lo que había escrito al volver a la página
+        if (playerSearch && playerSearch.value) filterGroups();
     }
 
 

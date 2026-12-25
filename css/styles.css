@@ -12,6 +12,7 @@
    8. Horarios
    9. Tarifas
    10. Equipos y ligas
+   10b. Torneos (página torneos.html)
    11. Contacto
    12. Pie de página
    13. Animaciones
@@ -60,9 +61,9 @@
 
     /* Colores de cada grupo en los horarios */
     --g-escuela: var(--pink);
-    --g-adultos: var(--blue);
-    --g-competicion: var(--green-light);
-    --g-libre: #e4e4e7;
+    --g-federados: var(--green-light);
+    --g-aficionados: var(--blue);
+    --g-competicion: #e4e4e7;
 
     /* Tipografías */
     --font-display: "Unbounded", system-ui, sans-serif;
@@ -206,6 +207,19 @@ button {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+/* Oculto a la vista pero lo leen los lectores de pantalla */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .skip-link {
@@ -480,7 +494,7 @@ button {
     justify-content: space-between;
     gap: 2rem;
     padding: 1.5rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
-    background: rgba(5, 5, 5, .98);
+    background: var(--bg);
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
@@ -512,6 +526,20 @@ button {
 .nav__link:hover,
 .nav__link.is-active {
     color: var(--pink);
+}
+
+/* Menú móvil: los enlaces se ajustan también a la altura de la pantalla,
+   para que en móviles bajos quepan todos sin tener que hacer scroll */
+@media (max-width: 899px) {
+    .nav {
+        gap: 1.5rem;
+    }
+
+    .nav__link {
+        padding-block: clamp(.45rem, 1.4vh, .9rem);
+        font-size: clamp(1.2rem, min(7vw, 4.2vh), 2.1rem);
+        line-height: 1.25;
+    }
 }
 
 .nav__cta {
@@ -603,6 +631,33 @@ button {
         width: auto;
         padding: .75rem 1.25rem;
         font-size: .9rem;
+    }
+
+    .brand,
+    .nav__link,
+    .nav__cta {
+        white-space: nowrap;
+    }
+}
+
+/* Portátiles pequeños: menú más apretado para que quepan todos los enlaces */
+@media (min-width: 900px) and (max-width: 1079px) {
+    .nav {
+        gap: .75rem;
+    }
+
+    .nav__list {
+        gap: 0;
+    }
+
+    .nav__link {
+        padding-inline: .6rem;
+        font-size: .88rem;
+    }
+
+    .nav__cta {
+        padding: .7rem 1rem;
+        font-size: .85rem;
     }
 }
 
@@ -1147,10 +1202,21 @@ button {
     }
 }
 
+/* Escritorio: 3 noticias por fila. Si solo hay 2 pequeñas, el JS pone
+   --news-cols: 2 para que se repartan el ancho y no quede un hueco. */
 @media (min-width: 1100px) {
     .news {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(var(--news-cols, 3), 1fr);
     }
+}
+
+/* En las noticias pequeñas los botones quedan abajo, alineados entre tarjetas */
+.news-card:not(.is-featured) .news-card__body {
+    flex: 1 1 auto;
+}
+
+.news-card:not(.is-featured) .news-card__actions {
+    margin-top: auto;
 }
 
 /* Visor de imágenes a pantalla completa */
@@ -1253,14 +1319,14 @@ body:has(.lightbox[open]) {
 [data-group="escuela"],
 [data-filter="escuela"] { --c: var(--g-escuela); }
 
-[data-group="adultos"],
-[data-filter="adultos"] { --c: var(--g-adultos); }
+[data-group="federados"],
+[data-filter="federados"] { --c: var(--g-federados); }
+
+[data-group="aficionados"],
+[data-filter="aficionados"] { --c: var(--g-aficionados); }
 
 [data-group="competicion"],
 [data-filter="competicion"] { --c: var(--g-competicion); }
-
-[data-group="libre"],
-[data-filter="libre"] { --c: var(--g-libre); }
 
 .schedule {
     display: grid;
@@ -1286,9 +1352,10 @@ body:has(.lightbox[open]) {
 
 .day__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: .4rem;
 }
 
 .day__name {
@@ -1321,7 +1388,7 @@ body:has(.lightbox[open]) {
 
 .session {
     padding: .75rem .9rem;
-    border-left: 3px solid var(--c, var(--g-libre));
+    border-left: 3px solid var(--c, var(--muted));
     border-radius: 12px;
     background: var(--surface-2);
     transition: opacity .3s, filter .3s;
@@ -1346,22 +1413,51 @@ body:has(.lightbox[open]) {
     filter: grayscale(1);
 }
 
+/* Móvil: dos columnas para que la semana no quede tan larga */
+@media (max-width: 599px) {
+    .schedule {
+        grid-template-columns: repeat(2, 1fr);
+        gap: .6rem;
+    }
+
+    .day {
+        gap: .7rem;
+        padding: .75rem;
+    }
+
+    .day__name { font-size: .95rem; }
+
+    .session { padding: .55rem .6rem; }
+
+    .session__time {
+        font-size: .78rem;
+        white-space: nowrap;
+    }
+
+    .session__name { font-size: .78rem; }
+}
+
 @media (min-width: 600px) {
     .schedule { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 900px) {
-    .schedule { grid-template-columns: repeat(3, 1fr); }
+    .schedule { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* Escritorio: la semana entera en una fila */
 @media (min-width: 1200px) {
-    .schedule { grid-template-columns: repeat(6, 1fr); }
+    .schedule { grid-template-columns: repeat(7, 1fr); }
 
-    .day { padding: 1rem; }
+    .day { padding: .85rem; }
 
-    .session { padding: .7rem .75rem; }
+    .day__name { font-size: .92rem; }
 
-    .session__time { font-size: .88rem; }
+    .session { padding: .6rem .65rem; }
+
+    .session__time { font-size: .85rem; }
+
+    .session__name { font-size: .8rem; }
 }
 
 
@@ -1695,8 +1791,24 @@ body:has(.lightbox[open]) {
 /* Posición, puntos, ganados, perdidos */
 .team__stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: .5rem;
+}
+
+/* Móviles estrechos: que quepan las cuatro cifras */
+@media (max-width: 399px) {
+    .team__stats {
+        gap: .35rem;
+    }
+
+    .team__stat {
+        padding: .7rem .15rem;
+    }
+
+    .team__stat dt {
+        font-size: .56rem;
+        letter-spacing: .02em;
+    }
 }
 
 .team__stat {
@@ -2128,6 +2240,379 @@ body:has(.lightbox[open]) {
 }
 
 
+/* ---------- 10b. Torneos (página torneos.html) ---------- */
+
+/* Cabecera de la página */
+.page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.75rem, 5vw, 3.5rem) 0 clamp(3rem, 7vw, 5rem);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.breadcrumb a:hover {
+    color: var(--pink);
+}
+
+.breadcrumb [aria-current] {
+    color: var(--text);
+}
+
+.page-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.03em;
+}
+
+.page-hero .hero__text {
+    margin-bottom: 1rem;
+}
+
+.t-place {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    margin-bottom: 2rem;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.t-place .icon {
+    margin-top: .2em;
+    color: var(--pink);
+}
+
+.t-place a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+    text-underline-offset: 3px;
+}
+
+.t-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    max-width: 860px;
+    margin-top: 2.5rem;
+}
+
+.t-fact {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--c, var(--border-strong));
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, .02);
+}
+
+.t-fact__value {
+    display: block;
+    color: var(--c, var(--text));
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.t-fact__label {
+    display: block;
+    margin-top: .5rem;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .t-facts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Primera sección después de la cabecera: menos aire arriba */
+.section--first {
+    padding-top: clamp(3rem, 7vw, 5rem);
+    border-top: 1px solid var(--border);
+}
+
+/* Resumen de cómo sigue el torneo después de los grupos */
+.t-summary {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-bottom: 1.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--pink);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.t-summary__title {
+    color: var(--pink);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.t-summary__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.t-summary__list li {
+    padding: .4rem .8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.t-summary__list strong {
+    color: var(--pink);
+}
+
+.t-summary__list strong::after {
+    content: "→";
+    margin-inline: .4rem;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.t-summary__note {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* Buscador + filtros por hora */
+.t-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: .75rem;
+}
+
+.t-tools .filters {
+    margin: 0;
+}
+
+.search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search .icon {
+    position: absolute;
+    left: 1.1rem;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search input {
+    width: 100%;
+    padding: .85rem 1.1rem .85rem 2.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem; /* 16px: así el iPhone no hace zoom al escribir */
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.search input::placeholder {
+    color: var(--muted);
+}
+
+.search input:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px var(--pink-a20);
+}
+
+@media (min-width: 768px) {
+    .t-tools {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .search {
+        flex: 0 1 420px;
+    }
+}
+
+.t-result {
+    min-height: 1.6em;
+    margin-bottom: .75rem;
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.t-empty {
+    padding: 2rem 1.25rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Tarjetas de los grupos */
+.groups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Tarjetas claras (blanco tenue) con texto oscuro */
+.group {
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    background: #e7e7eb;
+    color: #18181b;
+    transition: box-shadow .3s;
+}
+
+.group.is-found {
+    box-shadow: 0 0 0 3px var(--pink), 0 20px 50px -25px var(--pink);
+}
+
+.group__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .85rem;
+}
+
+.group__name {
+    color: #0a0a0a;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Etiqueta de la hora: igual en todos los grupos */
+.group__time {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.group__time .icon {
+    color: var(--pink);
+}
+
+.group__players {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    counter-reset: player;
+}
+
+.group__players li {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .5rem .65rem;
+    border-radius: 10px;
+    background: #f8f8fa;
+    color: #27272a;
+    font-size: .93rem;
+    line-height: 1.35;
+    counter-increment: player;
+    transition: background-color .2s, box-shadow .2s;
+}
+
+.group__players li::before {
+    content: counter(player);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: #dcdce1;
+    color: #52525b;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+/* Jugador@ encontrad@ con el buscador */
+.group__players li.is-match {
+    box-shadow: inset 0 0 0 2px var(--pink);
+    color: #000;
+    font-weight: 700;
+}
+
+.group__players li.is-match::before {
+    background: var(--pink);
+    color: #000;
+}
+
+/* Móvil: grupos más compactos para que la lista no sea tan larga */
+@media (max-width: 559px) {
+    .groups {
+        gap: .75rem;
+    }
+
+    .group {
+        padding: .85rem;
+    }
+
+    .group__head {
+        margin-bottom: .6rem;
+    }
+
+    .group__players {
+        gap: .3rem;
+    }
+
+    .group__players li {
+        padding: .4rem .55rem;
+        font-size: .9rem;
+    }
+}
+
+@media (min-width: 560px) {
+    .groups {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .groups {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
 /* ---------- 11. Contacto ---------- */
 .cta {
     position: relative;
@@ -2285,9 +2770,38 @@ a.contact__value:hover {
     filter: invert(.92) hue-rotate(180deg) saturate(.7);
 }
 
+/* El teléfono nunca se parte en dos líneas */
+a[href^="tel:"].contact__value {
+    white-space: nowrap;
+}
+
+/* Móvil: menos relleno para que el email y el teléfono quepan enteros */
 @media (max-width: 479px) {
+    .cta {
+        padding: 1.5rem 1.25rem;
+    }
+
     .cta__actions .btn {
         width: 100%;
+        padding-inline: 1rem;
+    }
+
+    .contact {
+        padding: .25rem 1rem;
+    }
+
+    .contact__item {
+        gap: .75rem;
+    }
+
+    .contact__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .contact__value {
+        font-size: .95rem;
     }
 }
 
